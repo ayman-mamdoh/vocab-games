@@ -36,10 +36,6 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .prompt small{opacity:.85}
 .prompt .ar{font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25}
 .prompt .hint{opacity:.85;margin-top:4px}
-.modeBar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
-.modeBtn{border:3px solid #ffffff55;border-radius:999px;padding:12px 20px;font-size:19px;font-weight:900;color:#fff;background:#ffffff22;box-shadow:0 8px 18px #0006;transition:.15s}
-.modeBtn:active{transform:scale(.95)}
-.modeBtn.active{background:linear-gradient(145deg,#22c55e,#0ea5e9);border-color:#fff;transform:scale(1.05)}
 .listenBtn{border:0;border-radius:999px;padding:14px 30px;font-size:24px;font-weight:900;background:linear-gradient(145deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 10px 22px #0007;margin-top:6px;animation:sparkPop 1s ease-in-out infinite alternate}
 .stage.mode-spell .word{visibility:hidden}
 .stage.mode-spell .bgword{visibility:hidden}
@@ -343,16 +339,11 @@ select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
     <select id="sem" aria-label="الترم"><option value="0">🌱 فصل التأسيس</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select>
     <select id="unitSel" aria-label="المستوى باسم الوحدة"></select>
   </div>
-  <div class="modeBar" id="modeBar" aria-label="مراحل اللعبة بالترتيب">
-    <span class="modeBtn active">1️⃣ 🔊 بالسمع</span><span aria-hidden="true">⬅️</span>
-    <span class="modeBtn active">2️⃣ 📖 بالمعنى العربي</span><span aria-hidden="true">⬅️</span>
-    <span class="modeBtn active">3️⃣ 🔤 بترتيب الحروف</span>
-  </div>
   <div id="count" class="note"></div>
   <div class="levelBanner" id="levelBanner"></div>
   <button class="cardsBtn" id="openCards">🃏 بطاقات الكلمات — Vocabulary Cards</button>
   <div class="grid" id="games"></div>
-  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • نفس مجموعة الكلمات بالترتيب: الأول بالسمع 🔊 ثم بالمعنى العربي 📖 ثم بترتيب الحروف 🔤</p>
+  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • العب وخلّص مجموعة الكلمات (من 8 إلى 12 كلمة حسب تقسيم الوحدة) بالسمع 🔊 واللعبة تنقلك تلقائيًا للمعنى العربي 📖 ثم ترتيب الحروف 🔤 وبعدها مجموعة كلمات جديدة — نفس اللعبة بدون توقف 🎮</p>
  </section>
 
  <section id="cards" class="hidden">
@@ -383,7 +374,7 @@ select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
     <span class="pill" id="gameName"></span>
     <span class="pill" id="score">⭐ 0</span>
     <span class="pill" id="hearts">❤️❤️❤️❤️</span>
-    <span class="pill" id="round">1 / 10</span>
+    <span class="pill" id="round">1 / 8</span>
   </div>
   <div class="progress"><i id="bar"></i></div>
   <div class="prompt"><small id="promptLabel">ما الكلمة الإنجليزية التي تعني؟</small><div class="ar" id="meaning"></div><button class="listenBtn hidden" id="listenBtn">🔊 اسمع الكلمة</button><div class="hint" id="unit"></div></div>
@@ -429,11 +420,20 @@ const clean=w=>w.toLowerCase().replace(/[^a-z]/g,'');
 const store={get(k,d){try{return JSON.parse(localStorage[APP.prefix+'_'+k]||JSON.stringify(d))}catch(e){return d}},set(k,v){try{localStorage[APP.prefix+'_'+k]=JSON.stringify(v)}catch(e){}}};
 let game,pool,queue,current,options,score,hearts,round,built,locked,towerH=0,learned=[],raceWords=[],spellQueue=[],spellI=0,inSpellStage=false;
 const MODES={listen:'🔊 بالسمع',arabic:'📖 بالمعنى العربي',spelling:'🔤 بترتيب الحروف'};
-const PHASES=['listen','arabic','spelling'];let mode='listen',phase=0,phaseWords=[],phaseMsg='';
+const PHASES=['listen','arabic','spelling'];let mode='listen',phase=0,phaseWords=[],phaseMsg='',phaseMsgOverride='',groupDeck=[],groupNo=0,groupSizes=[],groupPos=0;
+/* Balanced division of a unit into groups of 8-12 words: choose the group count whose
+   average size is closest to 10 (ties -> more, smaller groups, e.g. 24 = 8+8+8), then
+   split as evenly as possible (sizes differ by at most 1). Units of 13-15 words cannot
+   fit 8-12 exactly, so they split into two balanced groups (7+6 / 7+7 / 8+7) rather
+   than one group over 12; units under 8 words stay one group. */
+function balancedGroupSizes(n){if(n<=12)return[n];let lo=Math.ceil(n/12),hi=Math.floor(n/8),g;
+ if(hi<lo)g=2;else{g=lo;for(let k=lo;k<=hi;k++)if(Math.abs(n/k-10)<=Math.abs(n/g-10))g=k}
+ const base=Math.floor(n/g),rem=n-base*g,sizes=[];
+ for(let i=0;i<g;i++)sizes.push(base+(i<rem?1:0));return sizes}
 let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,planeBusy=false;
 /* Dog rescue: stones = words in the level, well height = stones x stone height,
    waterLevel only ever increases (never drops, not even after a correct answer) */
-let totalRounds=10,dogTotal=0,dogStoneH=26,dogWellH=0,waterLevel=0,waterRate=0,waterLast=0,dogClimb=0;
+let totalRounds=0,dogTotal=0,dogStoneH=26,dogWellH=0,waterLevel=0,waterRate=0,waterLast=0,dogClimb=0;
 
 
 function carTopHTML(){return '<div class="carBody"></div><div class="windshield"></div><div class="roof"></div><div class="rearGlass"></div><span class="light l"></span><span class="light r"></span><span class="tail l"></span><span class="tail r"></span><span class="wheel fl"></span><span class="wheel fr"></span><span class="wheel bl"></span><span class="wheel br"></span>'}
@@ -535,34 +535,45 @@ function markCard(know){
 function start(g){
  const s=selected();if(!s)return;
  clearPass();planeBusy=false;game=g;pool=levelWords().filter(v=>clean(v.w).length>=1);
- if(g.id==='tower'){queue=shuffle(pool)}else{queue=[];while(queue.length<10)queue.push(...shuffle(pool));queue=queue.slice(0,10)}
- totalRounds=queue.length;score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
- phase=0;phaseWords=queue.slice();phaseMsg='';
+ queue=[];totalRounds=0;score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
+ phase=0;phaseWords=[];phaseMsg='';phaseMsgOverride='';groupDeck=[];groupNo=0;groupSizes=[];groupPos=0;
  $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');
- startPhase();
+ nextGroup();
 }
 function startPhase(){
  clearPass();planeBusy=false;mode=PHASES[phase];round=0;raceWords=[];locked=false;
  hearts=maxHearts;towerH=0;inSpellStage=(mode==='spelling');
- /* Same word set every phase, reshuffled for repetition; tower keeps all unit words */
+ /* Same word set every phase, reshuffled for repetition; group of 8-12 words */
  queue=shuffle(phaseWords.slice());totalRounds=queue.length;
  if(game.id==='tower'){dogTotal=queue.length;dogStoneH=dogTotal<=10?26:dogTotal<=14?21:dogTotal<=18?18:dogTotal<=23?15:13;
   dogWellH=dogTotal*dogStoneH;waterLevel=dogStoneH*0.3;waterRate=dogStoneH/8000;dogClimb=dogStoneH}
  $('stage').classList.remove('hidden');$('choices').classList.toggle('hidden',mode==='spelling');
  $('spell').classList.add('hidden');
- $('gameName').textContent=game.ico+' '+game.name+' • ⭐ '+$('unitSel').value+' • المرحلة '+(phase+1)+' من 3: '+MODES[mode];
+ $('gameName').textContent=game.ico+' '+game.name+' • ⭐ '+$('unitSel').value+' • مجموعة '+groupNo+' • '+MODES[mode];
  $('hearts').textContent='❤️'.repeat(hearts);
  $('score').textContent='⭐ '+score;
- phaseMsg=phase===0?'1️⃣ المرحلة الأولى: اسمع الكلمة واخترها 🔊':phase===1?'2️⃣ أحسنت! المرحلة الثانية: نفس الكلمات بالمعنى العربي 📖':'3️⃣ المرحلة الثالثة: نفس الكلمات بترتيب الحروف 🔤';
+ phaseMsg=phaseMsgOverride||(phase===0?'1️⃣ اسمع الكلمة واخترها 🔊':phase===1?'2️⃣ أحسنت! نفس الكلمات دلوقتي بالمعنى العربي 📖':'3️⃣ نفس الكلمات دلوقتي بترتيب الحروف 🔤');phaseMsgOverride='';
  if(mode==='spelling'){spellQueue=queue.slice();spellI=0;$('msg').textContent=phaseMsg;spellNext();return}
  next();
 }
+function nextGroup(){
+ /* Same game, no stop: after spelling a new word group starts again by listening.
+    The unit is divided into balanced groups of 8-12 words (e.g. 24 = 8+8+8, 20 = 10+10,
+    26 = 9+9+8; dog rescue stones = group size), no repeats until the whole unit is
+    done, then reshuffled and re-divided for another cycle. */
+ if(groupPos>=groupSizes.length){groupDeck=shuffle(pool.slice());groupSizes=balancedGroupSizes(pool.length);groupPos=0}
+ const size=groupSizes[groupPos++];
+ phaseWords=groupDeck.splice(0,size);groupNo++;phase=0;
+ phaseMsgOverride=groupNo===1?'1️⃣ المجموعة 1: اسمع الكلمة واخترها 🔊':'🎉 أحسنت! مجموعة كلمات جديدة ('+groupNo+') — نبدأ بالسمع 🔊';
+ startPhase();
+}
 function advancePhase(){
- if(phase>=2)return finish();
+ if(phase>=2)return nextGroup();
  phase++;startPhase();
 }
 function next(){
- if(round>=totalRounds||hearts<=0)return advancePhase();
+ if(round>=totalRounds)return advancePhase();
+ if(hearts<=0){hearts=maxHearts;phaseMsg='💪 خلصت القلوب! نفس المجموعة تاني لحد ما تخلصها صح';}
  locked=false;planeBusy=false;built='';current=queue[round];
  let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
  if(wrong.length<2){const s=selected();wrong=wrong.concat(shuffle(s.vocab.filter(v=>v.w!==current.w&&!wrong.includes(v))).slice(0,2-wrong.length))}
@@ -682,7 +693,7 @@ function dogDrowned(){
  const rh=$('rescueHearts');if(rh)rh.textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
  $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
  $('score').textContent='⭐ '+score;
- if(hearts<=0){locked=true;clearPass();$('msg').textContent='💦 غرق الكلب! انتهت القلوب الأربعة';setTimeout(()=>mode==='spelling'?finish():next(),1300);return}
+ if(hearts<=0){locked=true;clearPass();$('msg').textContent='💦 غرق الكلب! انتهت القلوب الأربعة';phaseMsgOverride='💦 غرق الكلب! نفس المجموعة تاني من الأول — الحجارة لازم تسبق الماء';setTimeout(startPhase,1300);return}
  /* Water does NOT go down: the dog climbs the well wall to stay above it,
     losing a heart; stones/words are unchanged and the same word repeats. */
  dogClimb+=dogStoneH*1.35;
@@ -821,9 +832,9 @@ function choose(i,btn){
 }
 function startSpellingStage(){phase=2;startPhase()}
 function spellNext(){
- if(spellI>=spellQueue.length)return finish();
+ if(spellI>=spellQueue.length)return advancePhase();
  current=spellQueue[spellI];
- $('promptLabel').textContent='المرحلة 3 من 3 🔤 رتّب حروف الكلمة التي تعني؟';
+ $('promptLabel').textContent='🔤 رتّب حروف الكلمة التي تعني؟';
  $('listenBtn').classList.add('hidden');
  $('meaning').textContent=current.ar;
  if(mode==='spelling'){locked=true;
