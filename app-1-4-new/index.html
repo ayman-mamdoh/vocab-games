@@ -270,6 +270,58 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 @keyframes fishSwim{from{transform:translateX(-64%) translateY(4px) rotate(-5deg)}to{transform:translateX(-36%) translateY(-6px) rotate(5deg)}}
 @media(max-width:560px){.steerWheel{width:100px;height:100px;border-width:13px}.planeHero{font-size:54px}.balloon .face{font-size:46px}.goal{height:112px}.keeper{font-size:48px;top:76px}.fishTarget .face{font-size:50px}}
 
+
+/* ===== v2: bright colours, animated backgrounds, unit levels, penalty stars ===== */
+body{background:linear-gradient(125deg,#ff9a3d,#ff3d7f 28%,#7c3aed 55%,#06b6d4 80%,#22c55e);background-size:320% 320%;animation:bgFlow 16s ease infinite;overflow-x:hidden}
+@keyframes bgFlow{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+body:before{content:"⭐ ✨ 🎈 ⭐ ✨ 🎈 ⭐ ✨ 🎈 ⭐ ✨ 🎈";position:fixed;top:-10px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:34px;opacity:.55;pointer-events:none;animation:floatDown 9s ease-in-out infinite alternate;z-index:0}
+@keyframes floatDown{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(26px) rotate(1.5deg)}}
+.wrap{position:relative;z-index:1}
+h1{text-shadow:0 3px 0 #b45309,0 8px 22px #0009;animation:titleBob 2.4s ease-in-out infinite alternate}
+@keyframes titleBob{from{transform:scale(1)}to{transform:scale(1.035) rotate(-.6deg)}}
+.sub{font-weight:800;text-shadow:0 2px 8px #0008}
+select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
+#unitSel{background:linear-gradient(90deg,#fef08a,#fde047);color:#713f12}
+.note{font-weight:900;text-shadow:0 2px 8px #0009}
+.levelBanner{margin:12px auto 0;max-width:760px;background:linear-gradient(90deg,#facc15,#fb923c,#f472b6);color:#431407;border:3px solid #fff;border-radius:999px;padding:10px 16px;font-weight:900;font-size:clamp(16px,4vw,21px);box-shadow:0 12px 24px #0008;animation:bannerGlow 1.6s ease-in-out infinite alternate;direction:ltr}
+@keyframes bannerGlow{from{filter:brightness(1)}to{filter:brightness(1.18)}}
+.stage{border:4px solid #ffffffcc}
+.stage.football{background:repeating-linear-gradient(90deg,#22c55e 0 64px,#16a34a 64px 128px),linear-gradient(#38bdf8,#38bdf8);background-size:auto,100% 34%;background-repeat:repeat,no-repeat;animation:pitchFlow 3s linear infinite}
+@keyframes pitchFlow{to{background-position:128px 0,0 0}}
+.crowd{position:absolute;top:0;left:0;right:0;height:44px;z-index:0;font-size:26px;letter-spacing:6px;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#312e81,#7c3aed);animation:crowdBounce .55s ease-in-out infinite alternate;text-align:center}
+@keyframes crowdBounce{from{transform:translateY(0)}to{transform:translateY(4px)}}
+.stage.football .goal{top:50px}
+.keeper{top:118px}
+.goalText{top:190px}
+/* penalty player seen from BACK: generic figure, jersey name+number only, no face */
+.playerBack{position:absolute;left:50%;bottom:6px;width:96px;height:158px;margin-left:-118px;z-index:4;pointer-events:none;filter:drop-shadow(0 12px 9px #0009);animation:playerIdle .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes playerIdle{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-5px) rotate(1.6deg)}}
+.playerBack.kicking{animation:playerKick .62s ease}
+@keyframes playerKick{30%{transform:translate(26px,-8px) rotate(7deg)}60%{transform:translate(44px,0) rotate(-4deg)}}
+.playerBack .pHead{position:absolute;left:50%;top:0;width:38px;height:40px;margin-left:-19px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 50% 18%,#3f2a1d 0 58%,#8a5a33 60% 78%,#6b4226);box-shadow:inset 0 -6px 8px #0006}
+.playerBack .pHair{position:absolute;left:50%;top:-3px;width:40px;height:24px;margin-left:-20px;border-radius:50% 50% 38% 38%;background:var(--hair,#111827)}
+.playerBack .pJersey{position:absolute;left:50%;top:38px;width:76px;height:72px;margin-left:-38px;border-radius:16px 16px 8px 8px;background:var(--jersey);border:3px solid #ffffffcc;box-shadow:inset 0 -14px 18px #0006,inset 0 6px 8px #fff8;text-align:center;color:#fff}
+.playerBack .pName{display:block;margin:7px 4px 0;font-size:13px;font-weight:900;letter-spacing:1.5px;background:#00000055;border-radius:99px;text-shadow:0 2px 3px #000;direction:ltr}
+.playerBack .pNum{display:block;font-size:38px;font-weight:900;line-height:1;text-shadow:0 3px 0 #0008;direction:ltr}
+.playerBack .pArm{position:absolute;top:44px;width:17px;height:58px;border-radius:99px;background:var(--jersey);border:2px solid #ffffff88;transform-origin:50% 8px;animation:armSwing .7s ease-in-out infinite alternate}
+.playerBack .pArm.l{left:2px;transform:rotate(24deg)}.playerBack .pArm.r{right:2px;transform:rotate(-24deg);animation-delay:.35s}
+@keyframes armSwing{from{rotate:-9deg}to{rotate:9deg}}
+.playerBack .pShorts{position:absolute;left:50%;top:106px;width:62px;height:26px;margin-left:-31px;border-radius:6px 6px 12px 12px;background:var(--shorts,#111827);border:2px solid #ffffff77}
+.playerBack .pLeg{position:absolute;top:128px;width:16px;height:30px;border-radius:99px;background:linear-gradient(180deg,#8a5a33,#6b4226);transform-origin:50% 4px}
+.playerBack .pLeg.l{left:26px}.playerBack .pLeg.r{right:26px}
+.playerBack.kicking .pLeg.r{animation:legKick .62s ease}
+@keyframes legKick{35%{transform:rotate(-72deg)}70%{transform:rotate(18deg)}}
+.playerTag{position:absolute;left:50%;bottom:166px;margin-left:-118px;width:96px;text-align:center;z-index:5;background:#111827dd;color:#fde047;border:2px solid #fde047;border-radius:999px;padding:3px 4px;font-weight:900;font-size:14px;direction:ltr;animation:sparkPop 1.2s ease-in-out infinite alternate}
+/* animated player icon on home card: mini back-jersey cycling stars */
+.ico3d.football .big{font-size:44px;left:auto;right:2px;top:34px;transform:none}
+.miniPlayer{position:absolute;left:50%;top:0;width:58px;height:88px;margin-left:-40px;animation:playerIdle .7s ease-in-out infinite alternate;filter:drop-shadow(0 10px 8px #0008)}
+.miniPlayer .pHead{position:absolute;left:50%;top:0;width:24px;height:25px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 50% 18%,#3f2a1d 0 58%,#8a5a33 60%)}
+.miniPlayer .pJersey{position:absolute;left:50%;top:23px;width:50px;height:48px;margin-left:-25px;border-radius:11px;background:var(--jersey);border:2px solid #fff;text-align:center;color:#fff;box-shadow:inset 0 -9px 12px #0006}
+.miniPlayer .pName{display:block;margin:4px 2px 0;font-size:8.5px;font-weight:900;letter-spacing:.6px;background:#00000055;border-radius:99px;text-shadow:0 1px 2px #000;direction:ltr}
+.miniPlayer .pNum{display:block;font-size:24px;font-weight:900;line-height:1;text-shadow:0 2px 0 #0008;direction:ltr}
+.miniPlayer .pShorts{position:absolute;left:50%;top:69px;width:40px;height:16px;margin-left:-20px;border-radius:5px;background:var(--shorts,#111827)}
+.starCycle{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#111827cc;color:#fde047;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;white-space:nowrap;direction:ltr}
+@media(max-width:560px){.playerBack{margin-left:-104px;transform:scale(.88)}.playerTag{margin-left:-104px}.ballKick{margin-left:-10px}}
 </style>
 </head>
 <body>
@@ -279,11 +331,13 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
   <div class="controls">
     <select id="grade" aria-label="الصف"></select>
     <select id="sem" aria-label="الترم"><option value="0">🌱 فصل التأسيس</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select>
+    <select id="unitSel" aria-label="المستوى باسم الوحدة"></select>
   </div>
   <div id="count" class="note"></div>
+  <div class="levelBanner" id="levelBanner"></div>
   <button class="cardsBtn" id="openCards">🃏 بطاقات الكلمات — Vocabulary Cards</button>
   <div class="grid" id="games"></div>
-  <p class="note">كل لعبة 10 كلمات • المرحلة 1: اللعبة أولًا، ثم المرحلة 2: التهجئة بعد اللعبة</p>
+  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • المرحلة 1: اللعبة، ثم المرحلة 2: التهجئة</p>
  </section>
 
  <section id="cards" class="hidden">
@@ -347,6 +401,13 @@ const GAMES=[
  {id:'football',name:'ضربة جزاء الكلمات ⚽',ico:'⚽',desc:'شوط الكرة في مرمى الكلمة الصحيحة!',cls:'g-football',stage:'football',hero:'⚽'},
  {id:'fish',name:'صيد السمك الذهبي 🐠',ico:'🐠',desc:'اصطاد السمكة اللي شايلة الكلمة الصحيحة!',cls:'g-fish',stage:'sea',hero:'🎣'}
 ];
+const PLAYERS=[
+ {name:'CR7',num:7,jersey:'linear-gradient(180deg,#dc2626,#7f1d1d)',shorts:'#111827',hair:'#111827'},
+ {name:'MESSI',num:10,jersey:'repeating-linear-gradient(90deg,#38bdf8 0 12px,#ffffff 12px 24px)',shorts:'#111827',hair:'#3f2a1d'},
+ {name:'MBAPPE',num:9,jersey:'linear-gradient(180deg,#1d4ed8,#172554)',shorts:'#ffffff',hair:'#111827'},
+ {name:'DEMBELE',num:10,jersey:'linear-gradient(180deg,#7c2d12,#431407)',shorts:'#111827',hair:'#111827'},
+ {name:'SALAH',num:11,jersey:'linear-gradient(180deg,#ef4444,#991b1b)',shorts:'#dc2626',hair:'#111827'}];
+let starI=0,starTimer=null;
 const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const clean=w=>w.toLowerCase().replace(/[^a-z]/g,'');
@@ -363,8 +424,25 @@ function icon3d(g){
  if(g.id==='race')return `<span class="ico3d race"><span class="roadMini"></span><span class="carTop">${carTopHTML()}</span>${spark}</span>`;
  if(g.id==='tower')return `<span class="ico3d rescue"><span class="wellMini"><span class="waterMini"></span></span><span class="big">🐶</span><span class="spark" style="left:10px;top:4px">🪨</span><span class="spark" style="right:10px;top:4px;animation-delay:.4s">💦</span></span>`;
  if(g.id==='plane')return `<span class="ico3d plane"><span class="orbit"></span><span class="big">✈️</span><span class="spark" style="left:8px;bottom:16px">☁️</span><span class="spark" style="right:8px;bottom:26px;animation-delay:.4s">☁️</span><span class="shadow"></span></span>`;
- if(g.id==='football')return `<span class="ico3d football"><span class="orbit"></span><span class="big">⚽</span><span class="spark" style="left:10px;top:4px">🥅</span><span class="spark" style="right:10px;top:10px;animation-delay:.4s">⭐</span><span class="shadow"></span></span>`;
+ if(g.id==='football')return `<span class="ico3d football"><span class="orbit"></span><span class="miniPlayer" id="miniPlayer" style="--jersey:${PLAYERS[starI].jersey}">${playerHTML(PLAYERS[starI],true)}</span><span class="big">⚽</span><span class="spark" style="left:8px;top:4px">🥅</span><span class="starCycle" id="starCycle">${PLAYERS[starI].name} ${PLAYERS[starI].num}</span><span class="shadow"></span></span>`;
  return `<span class="ico3d fish"><span class="orbit"></span><span class="big">🐠</span><span class="spark" style="left:10px;top:6px">🫧</span><span class="spark" style="right:10px;top:14px;animation-delay:.4s">🫧</span><span class="shadow"></span></span>`;
+}
+function playerHTML(pl,mini){
+ return `<span class="pHead"></span><span class="pHair" style="--hair:${pl.hair}"></span>`
+ +(mini?'':'<span class="pArm l"></span><span class="pArm r"></span>')
+ +`<span class="pJersey" style="--jersey:${pl.jersey}"><span class="pName">${pl.name}</span><span class="pNum">${pl.num}</span></span>`
+ +`<span class="pShorts" style="--shorts:${pl.shorts}"></span>`
+ +(mini?'':'<span class="pLeg l"></span><span class="pLeg r"></span>');
+}
+function unitsOf(s){const seen=[];s.vocab.forEach(v=>{if(!seen.includes(v.unit))seen.push(v.unit)});return seen}
+function levelIndex(){const s=selected();if(!s)return 0;const i=unitsOf(s).indexOf($('unitSel').value);return i<0?0:i}
+function levelPlayer(){return PLAYERS[levelIndex()%PLAYERS.length]}
+function levelWords(){const s=selected();if(!s)return[];const u=$('unitSel').value;const w=s.vocab.filter(v=>v.unit===u);return w.length?w:s.vocab}
+function refreshUnits(){
+ const s=selected(),sel=$('unitSel');if(!s){sel.innerHTML='';return}
+ const units=unitsOf(s),saved=store.get('unit_'+s.code,units[0]);
+ sel.innerHTML=units.map((u,i)=>`<option value="${u.replace(/"/g,'&quot;')}">⭐ مستوى ${i+1}: ${u}</option>`).join('');
+ sel.value=units.includes(saved)?saved:units[0];
 }
 function init(){
  const grades=[...new Set(VOCAB.map(x=>x.grade))];
@@ -372,7 +450,8 @@ function init(){
  $('grade').value=store.get('grade',APP.defGrade);
  if(!grades.includes(+$('grade').value))$('grade').value=APP.defGrade;
  $('sem').value=store.get('sem','1');
- $('grade').onchange=$('sem').onchange=updateCount;
+ $('grade').onchange=$('sem').onchange=()=>{refreshUnits();updateCount()};
+ $('unitSel').onchange=updateCount;
  $('games').innerHTML=GAMES.map(g=>`<button class="card ${g.cls}" data-game="${g.id}">${icon3d(g)}<b>${g.name}</b><span>${g.desc}</span></button>`).join('');
  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(GAMES.find(g=>g.id===b.dataset.game)));
  $('back').onclick=showHome;$('homeBtn').onclick=showHome;$('again').onclick=()=>start(game);
@@ -383,14 +462,21 @@ function init(){
  $('cardShuffle').onclick=()=>{deck=shuffle(deck);cardI=0;drawCard()};
  $('cardKnow').onclick=()=>markCard(true);$('cardAgain').onclick=()=>markCard(false);
  $('spellSpeak').onclick=()=>current&&speak(current.w);
- updateCount();
+ refreshUnits();updateCount();
+ if(starTimer)clearInterval(starTimer);
+ starTimer=setInterval(()=>{starI=(starI+1)%PLAYERS.length;const mp=$('miniPlayer'),sc=$('starCycle');
+   if(mp){mp.style.setProperty('--jersey',PLAYERS[starI].jersey);mp.innerHTML=playerHTML(PLAYERS[starI],true)}
+   if(sc)sc.textContent=PLAYERS[starI].name+' '+PLAYERS[starI].num;},1800);
 }
 function selected(){return VOCAB.find(x=>x.grade==$('grade').value&&x.sem==$('sem').value)}
 function knownSet(){const s=selected();return new Set(s?store.get('known_'+s.code,[]):[])}
 function updateCount(){
  store.set('grade',$('grade').value);store.set('sem',$('sem').value);
  const s=selected();
+ if(s)store.set('unit_'+s.code,$('unitSel').value);
+ const lw=s?levelWords():[],pl=levelPlayer();
  $('count').textContent=s?`${s.sem==0?'🌱 فصل التأسيس':s.code} • ${s.vocab.length} كلمة • حفظت ${knownSet().size}`:'لا توجد كلمات لهذا الاختيار بعد';
+ $('levelBanner').textContent=s?`⭐ Level ${levelIndex()+1}: ${$('unitSel').value} • ${lw.length} words • ⚽ ${pl.name} ${pl.num}`:'';
  document.querySelectorAll('[data-game]').forEach(b=>b.disabled=!s);
  $('openCards').disabled=!s;
 }
@@ -400,7 +486,7 @@ function showHome(){clearPass();$('play').classList.add('hidden');$('finish').cl
 /* ---------- Vocabulary cards ---------- */
 function openCards(){
  const s=selected();if(!s)return;
- deck=s.vocab.slice();cardI=0;
+ deck=levelWords().slice();cardI=0;
  $('home').classList.add('hidden');$('cards').classList.remove('hidden');
  drawCard();
 }
@@ -427,17 +513,18 @@ function markCard(know){
 /* ---------- Games ---------- */
 function start(g){
  const s=selected();if(!s)return;
- clearPass();game=g;pool=s.vocab.filter(v=>clean(v.w).length>=1);
- queue=shuffle(pool).slice(0,10);score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
+ clearPass();game=g;pool=levelWords().filter(v=>clean(v.w).length>=1);
+ queue=[];while(queue.length<10)queue.push(...shuffle(pool));queue=queue.slice(0,10);score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
  $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');$('stage').classList.remove('hidden');$('choices').classList.remove('hidden');
- $('gameName').textContent=g.ico+' '+g.name+' • المرحلة 1: اللعبة';
+ $('gameName').textContent=g.ico+' '+g.name+' • ⭐ '+$('unitSel').value+' • المرحلة 1: اللعبة';
  next();
 }
 function next(){
  if((round>=10||hearts<=0)&&!inSpellStage&&raceWords.length)return startSpellingStage();
  if(round>=10||hearts<=0)return finish();
  locked=false;built='';current=queue[round];
- const wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
+ let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
+ if(wrong.length<2){const s=selected();wrong=wrong.concat(shuffle(s.vocab.filter(v=>v.w!==current.w&&!wrong.includes(v))).slice(0,2-wrong.length))}
  options=shuffle([current,...wrong]);
  $('meaning').textContent=current.ar;
  $('unit').textContent=current.unitAr||current.unit||'';
@@ -501,8 +588,11 @@ function drawStage(){
      +'<div class="dogWrap" id="dogWrap" style="bottom:'+(stones*26+8)+'px"><span class="sos">أنقذني! 🆘</span><span class="dog">🐕</span></div></div>';
    armWaterTimer();
  }else if(game.id==='football'){
+   st.innerHTML='<div class="crowd">🎉👏🎊👏🎉👏🎊👏🎉👏🎊👏🎉👏🎊</div>';
    options.forEach((o,i)=>mk('goal',i,`<span class="word">${o.w}</span>`,{left:(i*33+1.5)+'%'}));
    const kp=document.createElement('div');kp.className='keeper';kp.id='keeper';kp.textContent='🧤';st.appendChild(kp);
+   const pl=levelPlayer();
+   const pb=document.createElement('div');pb.className='playerBack';pb.id='playerBack';pb.style.setProperty('--jersey',pl.jersey);pb.innerHTML=playerHTML(pl);st.appendChild(pb);
    const bl=document.createElement('div');bl.className='ballKick';bl.id='hero';bl.textContent='⚽';st.appendChild(bl);
  }else if(game.id==='fish'){
    st.innerHTML=Array.from({length:14},(_,k)=>{const sz=8+(k%4)*6;return `<span class="bubble" style="left:${(k*71)%94}%;width:${sz}px;height:${sz}px;animation-duration:${3+(k%5)}s;animation-delay:${-(k*.6)%4}s"></span>`}).join('');
@@ -613,7 +703,8 @@ function flyPlane(i,ok){
  },560);
 }
 function kickBall(i,ok){
- const bl=$('hero'),kp=$('keeper'),st=$('stage');if(!bl)return;
+ const bl=$('hero'),kp=$('keeper'),st=$('stage'),pb=$('playerBack');if(!bl)return;
+ if(pb){pb.classList.remove('kicking');void pb.offsetWidth;pb.classList.add('kicking')}
  const dx=(i-1)*(st.clientWidth*.33);
  const dive=ok?(i===1?0:1):i;
  if(kp){kp.style.left=([17,50,83][dive])+'%';kp.style.transform='rotate('+[-24,0,24][dive]+'deg)'}
