@@ -45,6 +45,17 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .planetTarget.popped,.fruitTarget.caught{animation:caughtSpin .6s ease forwards}
 .fruitTarget.escaped{animation:escapeDart .55s ease forwards}
 .hoopTarget.netShake{animation:shake .5s}
+.hoopTarget{animation:none}
+.hoop{position:relative;display:block;width:96px;height:108px;margin:0 auto}
+.hoop .board{position:absolute;left:50%;top:0;transform:translateX(-50%);width:86px;height:58px;background:linear-gradient(180deg,#ffffff,#dbeafe);border:4px solid #dc2626;border-radius:9px;box-shadow:0 8px 14px #0006,inset 0 0 0 3px #fff}
+.hoop .board:after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:38px;height:28px;border:3px solid #dc2626;border-radius:4px}
+.hoop .rim{position:absolute;left:50%;top:54px;transform:translateX(-50%);width:60px;height:13px;border:5px solid #ea580c;border-radius:50%;background:#0003;z-index:3;box-shadow:0 3px 5px #0007}
+.hoop .net{position:absolute;left:50%;top:62px;transform:translateX(-50%);width:50px;height:44px;z-index:2;clip-path:polygon(0 0,100% 0,76% 100%,24% 100%);background:repeating-linear-gradient(58deg,transparent 0 6px,#ffffff 6px 8px),repeating-linear-gradient(-58deg,transparent 0 6px,#ffffff 6px 8px);filter:drop-shadow(0 3px 3px #0006)}
+.hoopTarget.netShake .net{animation:netSwing .55s ease}
+.hoopTarget.netShake .rim{animation:rimShake .55s ease}
+.hoopTarget.rimHit .board{animation:rimShake .45s ease}
+@keyframes netSwing{0%{transform:translateX(-50%) rotate(0)}30%{transform:translateX(-50%) rotate(7deg) scaleY(1.18)}60%{transform:translateX(-50%) rotate(-6deg)}100%{transform:translateX(-50%) rotate(0)}}
+@keyframes rimShake{0%,100%{margin-left:0}25%{margin-left:-4px}55%{margin-left:4px}80%{margin-left:-2px}}
 .hidden{display:none!important}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .pill{background:#ffffff22;border-radius:999px;padding:7px 13px;font-weight:800}
@@ -685,7 +696,7 @@ function drawStage(){
    options.forEach((o,i)=>{const t=mk('planetTarget',i,`<span class="face">${planets[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'26px'});t.style.animationDuration=(1.6+i*.4)+'s'});
    const rk=document.createElement('div');rk.className='rocketHero';rk.id='hero';rk.textContent='🚀';rk.style.left='42%';rk.style.bottom='18px';st.appendChild(rk);
  }else if(game.id==='basket'){
-   options.forEach((o,i)=>mk('hoopTarget',i,`<span class="face">🏀</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'22px'}));
+   options.forEach((o,i)=>mk('hoopTarget',i,`<span class="hoop"><span class="board"></span><span class="rim"></span><span class="net"></span></span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'14px'}));
    const bl=document.createElement('div');bl.className='ballHero';bl.id='hero';bl.textContent='🏀';st.appendChild(bl);
  }else if(game.id==='ninja'){
    const fruits=['🍉','🍓','🍍'],rows=[26,116,206];
@@ -849,13 +860,30 @@ function flyRocket(i,ok){
 }
 function throwBall(i,ok){
  const bl=$('hero'),st=$('stage');if(!bl)return;
- bl.style.transform='translate('+((i-1)*(st.clientWidth*.33))+'px,-198px) scale(.7) rotate(300deg)';
- setTimeout(()=>{
-   const t=document.querySelectorAll('.hoopTarget')[i];
-   if(ok&&t)t.classList.add('netShake');
-   const gt=document.createElement('div');gt.className='goalText';gt.textContent=ok?'🏀 سلة! 🎉':'🏀 برّه السلة!';st.appendChild(gt);
-   if(!ok)setTimeout(()=>{gt.remove();bl.style.transform=''},650);
- },620);
+ const dx=(i-1)*(st.clientWidth*.33),t=document.querySelectorAll('.hoopTarget')[i];
+ if(ok){
+  /* arc up to the rim, then drop THROUGH the net */
+  bl.style.transition='transform .55s cubic-bezier(.3,.7,.4,1)';
+  bl.style.transform='translate('+dx+'px,-206px) scale(.62) rotate(300deg)';
+  setTimeout(()=>{
+   if(t)t.classList.add('netShake');
+   bl.style.transition='transform .45s ease-in';
+   bl.style.transform='translate('+dx+'px,-138px) scale(.58) rotate(360deg)';
+   const gt=document.createElement('div');gt.className='goalText';gt.textContent='🏀 دخلت السلة! 🎉';st.appendChild(gt);
+  },560);
+ }else{
+  /* too strong: ball flies OVER the backboard, hits it and bounces out */
+  bl.style.transition='transform .5s cubic-bezier(.3,.7,.4,1)';
+  bl.style.transform='translate('+dx+'px,-292px) scale(.62) rotate(300deg)';
+  setTimeout(()=>{
+   if(t)t.classList.add('rimHit');
+   const out=dx+(i===0?-86:86);
+   bl.style.transition='transform .45s ease-in';
+   bl.style.transform='translate('+out+'px,-168px) scale(.7) rotate(520deg)';
+   const gt=document.createElement('div');gt.className='goalText';gt.textContent='🏀 طلعت فوق وخرجت!';st.appendChild(gt);
+   setTimeout(()=>{gt.remove();bl.style.transition='transform .5s ease';bl.style.transform=''},620);
+  },520);
+ }
 }
 function slashFruit(i,ok){
  const sw=$('hero'),f=document.querySelectorAll('.fruitTarget')[i],st=$('stage');
