@@ -36,6 +36,13 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .prompt small{opacity:.85}
 .prompt .ar{font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25}
 .prompt .hint{opacity:.85;margin-top:4px}
+.modeBar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.modeBtn{border:3px solid #ffffff55;border-radius:999px;padding:12px 20px;font-size:19px;font-weight:900;color:#fff;background:#ffffff22;box-shadow:0 8px 18px #0006;transition:.15s}
+.modeBtn:active{transform:scale(.95)}
+.modeBtn.active{background:linear-gradient(145deg,#22c55e,#0ea5e9);border-color:#fff;transform:scale(1.05)}
+.listenBtn{border:0;border-radius:999px;padding:14px 30px;font-size:24px;font-weight:900;background:linear-gradient(145deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 10px 22px #0007;margin-top:6px;animation:sparkPop 1s ease-in-out infinite alternate}
+.stage.mode-spell .word{visibility:hidden}
+.stage.mode-spell .bgword{visibility:hidden}
 .stage{direction:ltr;position:relative;height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(#7dd3fc,#e0f2fe 55%,#86efac);box-shadow:inset 0 -30px 50px #0002,0 12px 30px #0007}
 .stage.road{background:linear-gradient(#38bdf8 0 42%,#475569 42%)}
 .stage.sky{background:linear-gradient(#0284c7,#7dd3fc 60%,#e0f2fe)}
@@ -196,14 +203,17 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 
 /* ===== Rescue the dog: stone in a water well, water rising ===== */
 .stage.rescue{background:linear-gradient(#bae6fd 0 26%,#78716c 26%)}
-.well{position:absolute;left:50%;bottom:0;width:min(430px,88%);height:292px;transform:translateX(-50%);border-left:34px solid #57534e;border-right:34px solid #57534e;background:repeating-linear-gradient(0deg,#a8a29e 0 26px,#78716c 26px 30px);box-shadow:inset 0 0 44px #0009;overflow:hidden}
+.well{position:absolute;left:50%;bottom:0;width:min(430px,88%);height:292px;/* JS sets height = stones x stone height */transform:translateX(-50%);border-left:34px solid #57534e;border-right:34px solid #57534e;background:repeating-linear-gradient(0deg,#a8a29e 0 26px,#78716c 26px 30px);box-shadow:inset 0 0 44px #0009;overflow:hidden}
 .well:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 52px,#0003 52px 55px);pointer-events:none;z-index:5}
-.water{position:absolute;left:0;right:0;bottom:0;height:18%;background:linear-gradient(180deg,#7dd3fccc,#0284c7e6 45%,#075985);transition:height .12s linear;z-index:2}
+.water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7dd3fccc,#0284c7e6 45%,#075985);transition:height .12s linear;z-index:2}
 .water:before{content:"〰〰〰〰〰〰〰〰";position:absolute;top:-13px;left:0;right:0;color:#bae6fd;font-size:19px;letter-spacing:2px;white-space:nowrap;animation:waveMove .7s linear infinite alternate}
 @keyframes waveMove{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
-.stoneStack{position:absolute;left:50%;bottom:0;width:128px;margin-left:-64px;z-index:3}
-.stone{height:30px;margin-top:-4px;border-radius:46% 54% 42% 58%/70% 76% 30% 34%;background:radial-gradient(ellipse at 38% 28%,#a8a29e,#57534e 55%,#292524);border:2px solid #1c1917;box-shadow:inset 0 3px 4px #fff7,0 4px 6px #000a;animation:stoneDrop .45s ease}
+.stoneStack{position:absolute;left:50%;bottom:0;width:128px;margin-left:-64px;z-index:3;display:flex;flex-direction:column-reverse}
+.stone{height:var(--stoneH,26px);flex:0 0 var(--stoneH,26px);margin:0;border-radius:46% 54% 42% 58%/70% 76% 30% 34%;background:radial-gradient(ellipse at 38% 28%,#a8a29e,#57534e 55%,#292524);border:2px solid #1c1917;box-shadow:inset 0 3px 4px #fff7,0 4px 6px #000a;animation:stoneDrop .45s ease}
 @keyframes stoneDrop{from{transform:translateY(-46px) scale(.8);opacity:.4}to{transform:none;opacity:1}}
+.stone.ghost{opacity:.30;background:transparent;border:2px dashed #e7e5e4;box-shadow:none;animation:none}
+.stone.justPlaced{animation:stoneDrop .45s ease}
+.stoneCount{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:6;background:#0009;color:#fff;border-radius:999px;padding:3px 14px;font-weight:900;font-size:15px;white-space:nowrap;direction:rtl}
 .dogWrap{position:absolute;left:50%;width:130px;margin-left:-65px;text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4;transition:bottom .5s cubic-bezier(.34,1.4,.64,1)}
 .dogWrap .dog{font-size:74px;line-height:1;display:block;animation:dogBob 1s ease-in-out infinite alternate;filter:drop-shadow(0 8px 6px #0008)}
 .dogWrap .sos{background:#dc2626;color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}
@@ -333,11 +343,16 @@ select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
     <select id="sem" aria-label="الترم"><option value="0">🌱 فصل التأسيس</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select>
     <select id="unitSel" aria-label="المستوى باسم الوحدة"></select>
   </div>
+  <div class="modeBar" id="modeBar" role="group" aria-label="طريقة اللعب">
+    <button class="modeBtn" data-mode="listen">🔊 بالسمع</button>
+    <button class="modeBtn" data-mode="arabic">📖 بالمعنى العربي</button>
+    <button class="modeBtn" data-mode="spelling">🔤 بترتيب الحروف</button>
+  </div>
   <div id="count" class="note"></div>
   <div class="levelBanner" id="levelBanner"></div>
   <button class="cardsBtn" id="openCards">🃏 بطاقات الكلمات — Vocabulary Cards</button>
   <div class="grid" id="games"></div>
-  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • المرحلة 1: اللعبة، ثم المرحلة 2: التهجئة</p>
+  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • اختر: بالسمع 🔊 أو بالمعنى العربي 📖 أو بترتيب الحروف 🔤</p>
  </section>
 
  <section id="cards" class="hidden">
@@ -371,7 +386,7 @@ select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
     <span class="pill" id="round">1 / 10</span>
   </div>
   <div class="progress"><i id="bar"></i></div>
-  <div class="prompt"><small>ما الكلمة الإنجليزية التي تعني؟</small><div class="ar" id="meaning"></div><div class="hint" id="unit"></div></div>
+  <div class="prompt"><small id="promptLabel">ما الكلمة الإنجليزية التي تعني؟</small><div class="ar" id="meaning"></div><button class="listenBtn hidden" id="listenBtn">🔊 اسمع الكلمة</button><div class="hint" id="unit"></div></div>
   <div class="stage" id="stage"></div>
   <div class="choices" id="choices"></div>
   <div class="spell hidden" id="spell">
@@ -411,9 +426,14 @@ let starI=0,starTimer=null;
 const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const clean=w=>w.toLowerCase().replace(/[^a-z]/g,'');
-const store={get(k,d){try{return JSON.parse(localStorage[APP.prefix+'_'+k]||JSON.stringify(d))}catch(e){return d}},set(k,v){localStorage[APP.prefix+'_'+k]=JSON.stringify(v)}};
+const store={get(k,d){try{return JSON.parse(localStorage[APP.prefix+'_'+k]||JSON.stringify(d))}catch(e){return d}},set(k,v){try{localStorage[APP.prefix+'_'+k]=JSON.stringify(v)}catch(e){}}};
 let game,pool,queue,current,options,score,hearts,round,built,locked,towerH=0,learned=[],raceWords=[],spellQueue=[],spellI=0,inSpellStage=false;
-let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,waterStart=0,waterMs=9000,planeBusy=false;
+const MODES={listen:'🔊 بالسمع',arabic:'📖 بالمعنى العربي',spelling:'🔤 بترتيب الحروف'};
+let mode=store.get('mode','arabic');if(!MODES[mode])mode='arabic';
+let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,planeBusy=false;
+/* Dog rescue: stones = words in the level, well height = stones x stone height,
+   waterLevel only ever increases (never drops, not even after a correct answer) */
+let totalRounds=10,dogTotal=0,dogStoneH=26,dogWellH=0,waterLevel=0,waterRate=0,waterLast=0,dogClimb=0;
 
 
 function carTopHTML(){return '<div class="carBody"></div><div class="windshield"></div><div class="roof"></div><div class="rearGlass"></div><span class="light l"></span><span class="light r"></span><span class="tail l"></span><span class="tail r"></span><span class="wheel fl"></span><span class="wheel fr"></span><span class="wheel bl"></span><span class="wheel br"></span>'}
@@ -452,6 +472,9 @@ function init(){
  $('sem').value=store.get('sem','1');
  $('grade').onchange=$('sem').onchange=()=>{refreshUnits();updateCount()};
  $('unitSel').onchange=updateCount;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ $('listenBtn').onclick=()=>current&&speak(current.w);
+ setMode(mode);
  $('games').innerHTML=GAMES.map(g=>`<button class="card ${g.cls}" data-game="${g.id}">${icon3d(g)}<b>${g.name}</b><span>${g.desc}</span></button>`).join('');
  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(GAMES.find(g=>g.id===b.dataset.game)));
  $('back').onclick=showHome;$('homeBtn').onclick=showHome;$('again').onclick=()=>start(game);
@@ -468,6 +491,8 @@ function init(){
    if(mp){mp.style.setProperty('--jersey',PLAYERS[starI].jersey);mp.innerHTML=playerHTML(PLAYERS[starI],true)}
    if(sc)sc.textContent=PLAYERS[starI].name+' '+PLAYERS[starI].num;},1800);
 }
+function setMode(m){mode=MODES[m]?m:'arabic';store.set('mode',mode);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}
 function selected(){return VOCAB.find(x=>x.grade==$('grade').value&&x.sem==$('sem').value)}
 function knownSet(){const s=selected();return new Set(s?store.get('known_'+s.code,[]):[])}
 function updateCount(){
@@ -514,29 +539,36 @@ function markCard(know){
 function start(g){
  const s=selected();if(!s)return;
  clearPass();game=g;pool=levelWords().filter(v=>clean(v.w).length>=1);
- queue=[];while(queue.length<10)queue.push(...shuffle(pool));queue=queue.slice(0,10);score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
+ if(g.id==='tower'){queue=shuffle(pool)}else{queue=[];while(queue.length<10)queue.push(...shuffle(pool));queue=queue.slice(0,10)}
+ totalRounds=queue.length;score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
+ if(g.id==='tower'){dogTotal=queue.length;dogStoneH=dogTotal<=10?26:dogTotal<=14?21:dogTotal<=18?18:dogTotal<=23?15:13;
+  dogWellH=dogTotal*dogStoneH;waterLevel=dogStoneH*0.3;waterRate=dogStoneH/8000;dogClimb=dogStoneH}
  $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');$('stage').classList.remove('hidden');$('choices').classList.remove('hidden');
- $('gameName').textContent=g.ico+' '+g.name+' • ⭐ '+$('unitSel').value+' • المرحلة 1: اللعبة';
+ $('gameName').textContent=g.ico+' '+g.name+' • ⭐ '+$('unitSel').value+' • '+MODES[mode]+(mode==='spelling'?'':' • المرحلة 1: اللعبة');
+ if(mode==='spelling'){inSpellStage=true;spellQueue=queue.slice();spellI=0;$('choices').classList.add('hidden');
+   $('msg').textContent='🔤 رتّب حروف كل كلمة';spellNext();return}
  next();
 }
 function next(){
- if((round>=10||hearts<=0)&&!inSpellStage&&raceWords.length)return startSpellingStage();
- if(round>=10||hearts<=0)return finish();
+ if((round>=totalRounds||hearts<=0)&&!inSpellStage&&raceWords.length)return startSpellingStage();
+ if(round>=totalRounds||hearts<=0)return finish();
  locked=false;built='';current=queue[round];
  let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
  if(wrong.length<2){const s=selected();wrong=wrong.concat(shuffle(s.vocab.filter(v=>v.w!==current.w&&!wrong.includes(v))).slice(0,2-wrong.length))}
  options=shuffle([current,...wrong]);
- $('meaning').textContent=current.ar;
+ if(mode==='listen'){$('promptLabel').textContent='اسمع الكلمة واخترها 👂';$('meaning').textContent='🎧 ؟؟؟';$('listenBtn').classList.remove('hidden')}
+ else{$('promptLabel').textContent='ما الكلمة الإنجليزية التي تعني؟';$('meaning').textContent=current.ar;$('listenBtn').classList.add('hidden')}
  $('unit').textContent=current.unitAr||current.unit||'';
  $('score').textContent='⭐ '+score;
  $('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(Math.max(0,maxHearts-hearts));
- $('round').textContent=(round+1)+' / 10';
- $('bar').style.width=(round*10)+'%';
+ $('round').textContent=(round+1)+' / '+totalRounds;
+ $('bar').style.width=(round/totalRounds*100)+'%';
  $('msg').textContent='';
  $('spell').classList.add('hidden');
  drawStage();
  $('choices').innerHTML=options.map((o,i)=>`<button class="choice" data-i="${i}">${o.w}</button>`).join('');
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+ if(mode==='listen')setTimeout(()=>{if(current&&!locked)speak(current.w)},350);
 }
 function bgWordsHTML(){
  const words=shuffle(pool).slice(0,26);
@@ -553,19 +585,19 @@ function gun(){
  $('stage').appendChild(g);
 }
 function drawStage(){
- const st=$('stage');st.className='stage '+game.stage;st.innerHTML='';
+ const st=$('stage');st.className='stage '+game.stage;st.innerHTML='';st.style.height='';
  const lanePos=[8,42,76];
  const mk=(cls,i,html,style)=>{const d=document.createElement('button');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});d.onclick=()=>choose(i,document.querySelectorAll('.choice')[i]);st.appendChild(d);return d};
  if(game.id==='subway'){
    st.classList.add('subway');
    st.innerHTML=bgWordsHTML()+'<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
    options.forEach((o,i)=>{const t=mk('target approaching',i,`<span class="face">🚧</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'16px'});t.style.animationDuration=passMs+'ms'});
-   deadline();runner(lanePos[1]);armPassTimer();
+   deadline();runner(lanePos[1]);if(mode!=='spelling')armPassTimer();
  }else if(game.id==='race'){
    st.classList.add('race');
    st.innerHTML=bgWordsHTML()+'<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
    options.forEach((o,i)=>{const t=mk('target approaching',i,`<span class="face">🏁</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'16px'});t.style.animationDuration=passMs+'ms'});
-   deadline();carHero(lanePos[1]);armPassTimer();
+   deadline();carHero(lanePos[1]);if(mode!=='spelling')armPassTimer();
  }else if(game.id==='shoot'){
    options.forEach((o,i)=>mk('target',i,`<span class="face">🎯</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'14px'}));
    gun();
@@ -580,13 +612,17 @@ function drawStage(){
    ww.innerHTML='<div class="steerWheel" id="steerWheel"><span class="gripMark"></span><span class="hub"></span></div><span class="wheelHint">🕹️ لفّ المقود يمين وشمال واصدم الكلمة الصح</span>';
    st.appendChild(ww);armSteering();
  }else if(game.id==='tower'){
-   const stones=towerH+2; /* dog starts standing on stones above the water */
+   /* Well height = total stones (= words) x stone height; stage grows with the well.
+      Ghost outlines show every stone still to earn; solid stones = words done. */
+   st.style.height=Math.max(340,dogWellH+dogClimb+128)+'px';
+   let slots='';for(let i=0;i<dogTotal;i++)slots+='<div class="stone'+(i<towerH?'':' ghost')+'"></div>';
    st.innerHTML='<div class="rescueHearts" id="rescueHearts">'+'❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts))+'</div>'
      +'<div class="waterTimer"><i id="waterBar"></i></div>'
-     +'<div class="well"><div class="water" id="water"></div>'
-     +'<div class="stoneStack" id="stoneStack">'+'<div class="stone"></div>'.repeat(stones)+'</div>'
-     +'<div class="dogWrap" id="dogWrap" style="bottom:'+(stones*26+8)+'px"><span class="sos">أنقذني! 🆘</span><span class="dog">🐕</span></div></div>';
-   armWaterTimer();
+     +'<div class="stoneCount" id="stoneCount">🪨 '+towerH+' / '+dogTotal+' حجر — الماء بيطلع ومش بينزل!</div>'
+     +'<div class="well" id="well" style="height:'+dogWellH+'px;--stoneH:'+dogStoneH+'px"><div class="water" id="water" style="height:'+Math.max(0,waterLevel)+'px"></div>'
+     +'<div class="stoneStack" id="stoneStack">'+slots+'</div>'
+     +'<div class="dogWrap" id="dogWrap" style="bottom:'+(towerH*dogStoneH+dogClimb+4)+'px"><span class="sos">أنقذني! 🆘</span><span class="dog">🐕</span></div></div>';
+   paintWater();armWaterTimer();
  }else if(game.id==='football'){
    st.innerHTML='<div class="crowd">🎉👏🎊👏🎉👏🎊👏🎉👏🎊👏🎉👏🎊</div>';
    options.forEach((o,i)=>mk('goal',i,`<span class="word">${o.w}</span>`,{left:(i*33+1.5)+'%'}));
@@ -603,29 +639,45 @@ function drawStage(){
 }
 
 
+function paintWater(){
+ const w=$('water'),bar=$('waterBar');
+ if(w)w.style.height=Math.max(0,waterLevel)+'px';
+ if(bar)bar.style.width=Math.max(0,Math.min(100,waterLevel/dogWellH*100))+'%';
+}
+function addStone(){
+ if(towerH>=dogTotal)return;
+ towerH++;
+ const slot=document.querySelectorAll('#stoneStack .stone')[towerH-1];
+ if(slot){slot.classList.remove('ghost');slot.classList.add('justPlaced')}
+ const dw=$('dogWrap');if(dw)dw.style.bottom=(towerH*dogStoneH+dogClimb+4)+'px';
+ const sc=$('stoneCount');if(sc)sc.textContent='🪨 '+towerH+' / '+dogTotal+' حجر — الماء بيطلع ومش بينزل!';
+}
 function armWaterTimer(){
- if(waterTimer)clearInterval(waterTimer);
- waterMs=Math.max(6500,9500-round*250);waterStart=Date.now();
- const dogBottom=(towerH+2)*26+8; /* px of dog base inside well */
+ if(waterTimer)return; /* already running: water keeps rising across rounds, never reset */
+ waterLast=Date.now();
  waterTimer=setInterval(()=>{
-   const w=$('water'),bar=$('waterBar');if(!w){clearInterval(waterTimer);waterTimer=null;return}
-   const t=Math.min(1,(Date.now()-waterStart)/waterMs);
-   const startH=26,endH=dogBottom+46; /* water rises up to the dog */
-   w.style.height=(startH+(endH-startH)*t)+'px';
-   if(bar)bar.style.width=((1-t)*100)+'%';
-   if(t>=1){clearInterval(waterTimer);waterTimer=null;dogDrowned()}
+   if(!$('water')){clearInterval(waterTimer);waterTimer=null;return}
+   const now=Date.now(),dt=now-waterLast;waterLast=now;
+   waterLevel+=waterRate*dt; /* only ever increases */
+   paintWater();
+   const dogFeet=towerH*dogStoneH+dogClimb+16;
+   if((!locked||mode==='spelling')&&waterLevel>=dogFeet)dogDrowned();
  },90);
 }
 function dogDrowned(){
- if(locked)return;
+ if(locked&&mode!=='spelling')return;
  hearts--;score=Math.max(0,score-5);
  const dw=$('dogWrap');if(dw)dw.classList.add('drowning');
  const rh=$('rescueHearts');if(rh)rh.textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
  $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
  $('score').textContent='⭐ '+score;
- if(hearts<=0){locked=true;$('msg').textContent='💦 غرق الكلب! انتهت القلوب الأربعة';setTimeout(next,1300);return}
- $('msg').textContent='💦 الماء وصل للكلب وخسرت قلب! نفس الكلمة تاني — بسرعة!';
- setTimeout(()=>{if(locked)return;document.querySelectorAll('.choice').forEach(b=>{b.disabled=false;b.classList.remove('bad','good')});drawStage()},1300);
+ if(hearts<=0){locked=true;clearPass();$('msg').textContent='💦 غرق الكلب! انتهت القلوب الأربعة';setTimeout(()=>mode==='spelling'?finish():next(),1300);return}
+ /* Water does NOT go down: the dog climbs the well wall to stay above it,
+    losing a heart; stones/words are unchanged and the same word repeats. */
+ dogClimb+=dogStoneH*1.35;
+ $('msg').textContent='💦 الماء وصل للكلب وخسرت قلب! الكلب تسلّق البئر والماء لسه بيطلع — نفس الكلمة تاني بسرعة!';
+ setTimeout(()=>{if(locked)return;const d=$('dogWrap');if(d){d.classList.remove('drowning');d.style.bottom=(towerH*dogStoneH+dogClimb+4)+'px'}
+   document.querySelectorAll('.choice').forEach(b=>{b.disabled=false;b.classList.remove('bad','good')})},900);
 }
 function deadline(){const d=document.createElement('div');d.className='deadline';d.innerHTML='<span>⚠️ '+(game.id==='race'?'اتحرك':'اقفز')+' قبل ما الكلمة تعدّيك!</span>';$('stage').appendChild(d)}
 function armPassTimer(){
@@ -740,7 +792,7 @@ function choose(i,btn){
  if(game.id==='football')kickBall(i,ok);
  if(game.id==='fish')catchFish(i,ok);
  if(!ok){
-   btn.classList.add('bad');btn.disabled=true;if(game.id==='tower'){waterStart-=1600;$('msg').textContent='💦 غلط! الماء بيطلع أسرع!'}else hearts--;score=Math.max(0,score-5);
+   btn.classList.add('bad');btn.disabled=true;if(game.id==='tower'){waterLevel+=dogStoneH*0.6;paintWater();$('msg').textContent='💦 غلط! الماء طلع لفوق!'}else hearts--;score=Math.max(0,score-5);
    if(h&&(game.id==='subway'||game.id==='race')){h.classList.remove('crash');void h.offsetWidth;setTimeout(()=>h.classList.add('crash'),360)}
    $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
    $('score').textContent='⭐ '+score;
@@ -748,8 +800,8 @@ function choose(i,btn){
    if(hearts<=0){clearPass();locked=true;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish')?1350:900)}
    return;
  }
- locked=true;clearPass();document.querySelectorAll('.target.approaching').forEach(t=>t.classList.add('frozen'));btn.classList.add('good');score+=10;
- if(game.id==='tower'){if(waterTimer){clearInterval(waterTimer);waterTimer=null}towerH++;const ss=$('stoneStack');if(ss){const stn=document.createElement('div');stn.className='stone';ss.appendChild(stn)}const dw=$('dogWrap');if(dw)dw.style.bottom=((towerH+2)*26+8)+'px';const w=$('water');if(w)w.style.height='26px'}
+ locked=true;if(game.id!=='tower')clearPass();document.querySelectorAll('.target.approaching').forEach(t=>t.classList.add('frozen'));btn.classList.add('good');score+=10;
+ if(game.id==='tower')addStone(); /* stone lifts the dog; water keeps rising, never drops */
  /* football/fish/plane success effects run in kickBall/catchFish/flyPlane */
  $('score').textContent='⭐ '+score;
  $('msg').textContent='✅ أحسنت! '+current.w;
@@ -757,6 +809,7 @@ function choose(i,btn){
  raceWords.push(current);round++;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish')?1250:650);
 }
 function startSpellingStage(){
+ clearPass();
  inSpellStage=true;spellQueue=raceWords.slice();spellI=0;
  $('gameName').textContent=game.ico+' '+game.name+' • المرحلة 2: التهجئة ✍️';
  $('stage').classList.add('hidden');$('choices').classList.add('hidden');
@@ -766,7 +819,15 @@ function startSpellingStage(){
 function spellNext(){
  if(spellI>=spellQueue.length)return finish();
  current=spellQueue[spellI];
+ $('promptLabel').textContent=mode==='spelling'?'رتّب حروف الكلمة التي تعني؟':'ما الكلمة الإنجليزية التي تعني؟';
+ $('listenBtn').classList.add('hidden');
  $('meaning').textContent=current.ar;
+ if(mode==='spelling'){locked=true;
+   let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
+   options=shuffle([current,...wrong]);
+   $('stage').classList.remove('hidden');drawStage();$('stage').classList.add('mode-spell');
+   $('score').textContent='⭐ '+score;
+   $('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(Math.max(0,maxHearts-hearts));}
  $('unit').textContent='كلمة '+(spellI+1)+' من '+spellQueue.length+' • '+(current.unitAr||current.unit||'');
  $('round').textContent='✍️ '+(spellI+1)+' / '+spellQueue.length;
  $('bar').style.width=(spellI/spellQueue.length*100)+'%';
@@ -787,6 +848,7 @@ function spelling(){
    if(built===word){
      score+=10;$('score').textContent='⭐ '+score;$('msg').textContent='🏅 تهجئة صحيحة: '+current.w;
      learned.push(current.w);
+     if(game.id==='tower'&&mode==='spelling')addStone();
      const s=selected(),set=knownSet();set.add(current.w);store.set('known_'+s.code,[...set]);
      if(inSpellStage){spellI++;setTimeout(spellNext,1000)}else{round++;setTimeout(next,1000)}
    }
@@ -797,6 +859,7 @@ function speak(w){
  try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 function finish(){
+ clearPass();
  $('play').classList.add('hidden');$('finish').classList.remove('hidden');
  $('bar').style.width='100%';
  $('finishTitle').textContent=hearts>0?'أكملت اللعبة!':'انتهت المحاولة';
