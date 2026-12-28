@@ -36,7 +36,7 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .prompt small{opacity:.85}
 .prompt .ar{font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25}
 .prompt .hint{opacity:.85;margin-top:4px}
-.stage{position:relative;height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(#7dd3fc,#e0f2fe 55%,#86efac);box-shadow:inset 0 -30px 50px #0002,0 12px 30px #0007}
+.stage{direction:ltr;position:relative;height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(#7dd3fc,#e0f2fe 55%,#86efac);box-shadow:inset 0 -30px 50px #0002,0 12px 30px #0007}
 .stage.dark{background:linear-gradient(#111827,#1e293b 60%,#14532d)}
 .stage.road{background:linear-gradient(#38bdf8 0 42%,#475569 42%)}
 .stage.sky{background:linear-gradient(#0284c7,#7dd3fc 60%,#e0f2fe)}
@@ -44,7 +44,7 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .hero{position:absolute;font-size:64px;transition:all .45s ease;z-index:3;filter:drop-shadow(0 8px 6px #0005)}
 .lanes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr}
 .lane{border-inline-start:3px dashed #ffffff88;position:relative}
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.choices{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .choice{border:0;border-radius:18px;padding:18px 8px;font-size:clamp(18px,4.5vw,27px);font-weight:900;background:#fff;color:#14204a;box-shadow:0 8px 18px #0006;direction:ltr}
 .choice:active{transform:scale(.96)}
 .choice.good{background:#22c55e;color:#fff}
@@ -110,6 +110,29 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 @keyframes bodyBob{from{transform:rotate(7deg) translateY(0)}to{transform:rotate(13deg) translateY(3px)}}
 .runnerWrap{animation:runBob .28s ease-in-out infinite alternate}
 @keyframes runBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.runner.jumping{animation:laneJump .48s ease}
+@keyframes laneJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-54px) scale(1.08) rotate(-4deg)}65%{transform:translateY(-54px) scale(1.08) rotate(4deg)}100%{transform:translateY(0) scale(1)}}
+/* Racing: same downward-scrolling words + moving lane stripes as Subway */
+.stage.race{background:linear-gradient(#166534 0 12%,#3f3f46 12% 100%)}
+.stage.race .lanes{z-index:1}
+.stage.race .lane{border-inline-start:4px dashed #fde68a;background:repeating-linear-gradient(180deg,#0000 0 34px,#ffffff33 34px 44px);animation:laneMove .35s linear infinite}
+.hero.car{animation:carVibe .18s ease-in-out infinite alternate}
+@keyframes carVibe{from{margin-bottom:0}to{margin-bottom:3px}}
+.hero.car.steerL{transform:rotate(-10deg)}
+.hero.car.steerR{transform:rotate(10deg)}
+/* Shooting: 3D gun, fixed base, barrel pivots to aim left/centre/right */
+.gunWrap{position:absolute;left:50%;bottom:6px;width:170px;height:168px;transform:translateX(-50%);z-index:4;perspective:520px;pointer-events:none}
+.gunBase{position:absolute;left:50%;bottom:0;width:124px;height:36px;transform:translateX(-50%);border-radius:50% 50% 14px 14px;background:radial-gradient(ellipse at 50% 28%,#9ca3af,#374151 55%,#030712);box-shadow:0 12px 16px #0009,inset 0 3px 5px #ffffff88}
+.gunPost{position:absolute;left:50%;bottom:20px;width:20px;height:34px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(90deg,#111827,#d1d5db 45%,#6b7280 70%,#030712);box-shadow:2px 3px 6px #0008}
+.gunPivot{position:absolute;left:50%;bottom:48px;width:0;height:0;transform-origin:0 0;transition:transform .38s cubic-bezier(.34,1.4,.64,1)}
+.gunPivot .barrel{position:absolute;left:-11px;bottom:18px;width:22px;height:98px;border-radius:9px 9px 3px 3px;background:linear-gradient(90deg,#030712,#4b5563 28%,#f9fafb 48%,#6b7280 68%,#111827);box-shadow:5px 6px 10px #0009,inset -3px 0 5px #000a;transform:rotateX(7deg)}
+.gunPivot .muzzle{position:absolute;left:-16px;bottom:112px;width:32px;height:19px;border-radius:6px;background:linear-gradient(90deg,#111827,#9ca3af 45%,#e5e7eb 55%,#1f2937);box-shadow:4px 5px 8px #0009}
+.gunPivot .sight{position:absolute;left:-3px;bottom:128px;width:6px;height:13px;border-radius:3px;background:#dc2626;box-shadow:0 0 6px #dc2626}
+.gunPivot .gunBody{position:absolute;left:-28px;bottom:-14px;width:56px;height:44px;border-radius:12px 12px 7px 7px;background:linear-gradient(135deg,#6b7280,#1f2937 45%,#030712);box-shadow:6px 8px 12px #000a,inset 2px 2px 5px #ffffff66;transform:rotateX(10deg)}
+.gunPivot .grip{position:absolute;left:-9px;bottom:-40px;width:18px;height:32px;border-radius:6px;background:linear-gradient(90deg,#451a03,#92400e 50%,#290f02);box-shadow:4px 5px 8px #0009}
+.gunPivot .flash{position:absolute;left:-25px;bottom:126px;font-size:46px;line-height:1;opacity:0;filter:drop-shadow(0 0 10px #f59e0b)}
+.gunPivot .flash.boom{animation:boom .45s ease}
+@keyframes boom{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:scale(1.6) rotate(24deg)}}
 @media(max-width:560px){.stage{height:300px}.hero{font-size:52px}.choices{gap:8px}.choice{padding:15px 4px}.door{height:165px}.zombie{font-size:56px}}
 </style>
 </head>
@@ -279,26 +302,37 @@ function next(){
  $('choices').innerHTML=options.map((o,i)=>`<button class="choice" data-i="${i}">${o.w}</button>`).join('');
  document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
 }
+function bgWordsHTML(){
+ const words=shuffle(pool).slice(0,26);
+ return '<div class="bgwords">'+words.map((v,i)=>{
+   const left=(i*37)%92, dur=(2.2+(i%5)*.55).toFixed(2), delay=(-(i*.37)%3).toFixed(2), size=15+(i%4)*5;
+   return `<span class="bgword" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;font-size:${size}px">${v.w}</span>`}).join('')+'</div>';
+}
+function gun(){
+ const g=document.createElement('div');g.className='gunWrap';g.id='hero';
+ g.innerHTML='<div class="gunBase"></div><div class="gunPost"></div>'
+  +'<div class="gunPivot" id="gunPivot"><div class="grip"></div><div class="gunBody"></div>'
+  +'<div class="barrel"></div><div class="muzzle"></div><div class="sight"></div>'
+  +'<div class="flash" id="gunFlash">💥</div></div>';
+ $('stage').appendChild(g);
+}
 function drawStage(){
  const st=$('stage');st.className='stage '+game.stage;st.innerHTML='';
  const lanePos=[8,42,76];
  const mk=(cls,i,html,style)=>{const d=document.createElement('button');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});d.onclick=()=>choose(i,document.querySelectorAll('.choice')[i]);st.appendChild(d);return d};
  if(game.id==='subway'){
    st.classList.add('subway');
-   const words=shuffle(pool).slice(0,26);
-   st.innerHTML='<div class="bgwords">'+words.map((v,i)=>{
-     const left=(i*37)%92, dur=(2.2+(i%5)*.55).toFixed(2), delay=(-(i*.37)%3).toFixed(2), size=15+(i%4)*5;
-     return `<span class="bgword" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;font-size:${size}px">${v.w}</span>`}).join('')
-     +'</div><div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
+   st.innerHTML=bgWordsHTML()+'<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
    options.forEach((o,i)=>mk('target',i,`<span class="face">🚧</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'34px'}));
    runner(lanePos[1]);
  }else if(game.id==='race'){
-   st.innerHTML='<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
+   st.classList.add('race');
+   st.innerHTML=bgWordsHTML()+'<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
    options.forEach((o,i)=>mk('target',i,`<span class="face">🏁</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'34px'}));
-   hero(lanePos[1],24);
+   hero(lanePos[1],24);$('hero').classList.add('car');
  }else if(game.id==='shoot'){
    options.forEach((o,i)=>mk('target',i,`<span class="face">🎯</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:(28+(i%2)*58)+'px'}));
-   hero(44,18);
+   gun();
  }else if(game.id==='plane'){
    options.forEach((o,i)=>mk('target',i,`<span class="face">⭕</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:(24+i*62)+'px'}));
    hero(6,42);
@@ -326,6 +360,10 @@ function choose(i,btn){
  const ok=options[i].w===current.w;
  const lanePos=[8,42,76],h=$('hero');
  if(h&&(game.id==='subway'||game.id==='race'))h.style.left=lanePos[i]+'%';
+ if(h&&game.id==='subway'){h.classList.remove('jumping');void h.offsetWidth;h.classList.add('jumping')}
+ if(h&&game.id==='race'){h.classList.remove('steerL','steerR');if(i===0)h.classList.add('steerL');if(i===2)h.classList.add('steerR')}
+ if(game.id==='shoot'){const pv=$('gunPivot');if(pv)pv.style.transform='rotate('+[-40,0,40][i]+'deg)';
+   const fl=$('gunFlash');if(fl){fl.classList.remove('boom');void fl.offsetWidth;setTimeout(()=>fl.classList.add('boom'),180)}}
  if(h&&game.id==='plane')h.style.bottom=(150-i*62)+'px';
  if(!ok){
    btn.classList.add('bad');btn.disabled=true;hearts--;score=Math.max(0,score-5);
