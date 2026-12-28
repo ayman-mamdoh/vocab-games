@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>TTO Voc 5–8 | Mr. Ooka</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#1c1440;color:#fff;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:16px}
+header{text-align:center;padding:10px 0 4px}
+h1{margin:0;font-size:clamp(28px,6vw,46px)}
+.sub{opacity:.85;margin:6px 0 14px}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#fff;color:#14204a;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.card{border:0;border-radius:22px;padding:20px 12px;color:#fff;text-align:center;box-shadow:0 10px 24px #0006;transition:.15s}
+.card:active{transform:scale(.96)}
+.card .ico{font-size:52px;display:block}
+.card b{font-size:20px;display:block;margin:8px 0 4px}
+.card span{opacity:.92;font-size:14px}
+.cardsBtn{width:100%;border:0;border-radius:22px;padding:18px;color:#fff;font-size:22px;font-weight:900;background:linear-gradient(145deg,#f59e0b,#ec4899);box-shadow:0 10px 24px #0006}
+.g-subway{background:linear-gradient(145deg,#f59e0b,#dc2626)}
+.g-shoot{background:linear-gradient(145deg,#2563eb,#7c3aed)}
+.g-race{background:linear-gradient(145deg,#059669,#0ea5e9)}
+.g-tower{background:linear-gradient(145deg,#db2777,#f59e0b)}
+.g-plane{background:linear-gradient(145deg,#0284c7,#22d3ee)}
+.g-football{background:linear-gradient(145deg,#15803d,#84cc16)}
+.g-fish{background:linear-gradient(145deg,#0369a1,#06b6d4)}
+.g-rocket{background:linear-gradient(145deg,#312e81,#db2777)}
+.g-basket{background:linear-gradient(145deg,#ea580c,#facc15)}
+.g-ninja{background:linear-gradient(145deg,#166534,#65a30d)}
+.stage.space{background:radial-gradient(circle at 50% 120%,#7c3aed,#1e1b4b 55%,#020617)}
+.stage.space:before{content:"✨ ⭐ ✨ ⭐ ✨ ⭐ ✨";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:22px;opacity:.9}
+.stage.court{background:linear-gradient(#f59e0b,#b45309 60%,#92400e)}
+.stage.court:before{content:"🏟️";position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:40px;opacity:.5}
+.stage.dojo{background:linear-gradient(#fef3c7,#fde68a 55%,#a16207)}
+.planetTarget,.hoopTarget,.fruitTarget{position:absolute;width:31%;text-align:center;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit;animation:swimX ease-in-out infinite alternate}
+.planetTarget .face,.hoopTarget .face,.fruitTarget .face{font-size:60px;display:block;filter:drop-shadow(0 8px 6px #0007)}
+.planetTarget .word,.hoopTarget .word,.fruitTarget .word{background:#fef08a;color:#713f12;border-radius:999px;padding:4px 10px;font-weight:900;direction:ltr;display:inline-block;font-size:19px;box-shadow:0 5px 10px #0005}
+.rocketHero{position:absolute;font-size:72px;z-index:4;transition:left .45s ease,bottom .6s ease;filter:drop-shadow(0 12px 8px #0008);pointer-events:none;animation:playerIdle .6s ease-in-out infinite alternate}
+.ballHero{position:absolute;left:50%;bottom:18px;margin-left:-34px;font-size:68px;z-index:4;transition:transform .65s cubic-bezier(.34,1.3,.64,1);filter:drop-shadow(0 10px 8px #0008);pointer-events:none}
+.swordHero{position:absolute;left:50%;bottom:14px;margin-left:-34px;font-size:68px;z-index:4;transition:transform .5s cubic-bezier(.34,1.3,.64,1);filter:drop-shadow(0 10px 8px #0008);pointer-events:none}
+.planetTarget.popped,.fruitTarget.caught{animation:caughtSpin .6s ease forwards}
+.fruitTarget.escaped{animation:escapeDart .55s ease forwards}
+.hoopTarget.netShake{animation:shake .5s}
+.hidden{display:none!important}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:#ffffff22;border-radius:999px;padding:7px 13px;font-weight:800}
+.back{background:#fff;color:#14204a;border:0;border-radius:999px;padding:9px 16px;font-weight:800}
+.prompt{text-align:center;margin:14px 0 8px}
+.prompt small{opacity:.85}
+.prompt .ar{font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25}
+.prompt .hint{opacity:.85;margin-top:4px}
+.modeBar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.modeBtn{border:3px solid #ffffff55;border-radius:999px;padding:12px 20px;font-size:19px;font-weight:900;color:#fff;background:#ffffff22;box-shadow:0 8px 18px #0006;transition:.15s}
+.modeBtn:active{transform:scale(.95)}
+.modeBtn.active{background:linear-gradient(145deg,#22c55e,#0ea5e9);border-color:#fff;transform:scale(1.05)}
+.listenBtn{border:0;border-radius:999px;padding:14px 30px;font-size:24px;font-weight:900;background:linear-gradient(145deg,#f59e0b,#ec4899);color:#fff;box-shadow:0 10px 22px #0007;margin-top:6px;animation:sparkPop 1s ease-in-out infinite alternate}
+.stage.mode-spell .word{visibility:hidden}
+.stage.mode-spell .bgword{visibility:hidden}
+.stage{direction:ltr;position:relative;height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(#7dd3fc,#e0f2fe 55%,#86efac);box-shadow:inset 0 -30px 50px #0002,0 12px 30px #0007}
+.stage.road{background:linear-gradient(#38bdf8 0 42%,#475569 42%)}
+.stage.sky{background:linear-gradient(#0284c7,#7dd3fc 60%,#e0f2fe)}
+.hero{position:absolute;font-size:64px;transition:all .45s ease;z-index:3;filter:drop-shadow(0 8px 6px #0005)}
+.lanes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr}
+.lane{border-inline-start:3px dashed #ffffff88;position:relative}
+.choices{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.choice{border:0;border-radius:18px;padding:18px 8px;font-size:clamp(18px,4.5vw,27px);font-weight:900;background:#fff;color:#14204a;box-shadow:0 8px 18px #0006;direction:ltr}
+.choice:active{transform:scale(.96)}
+.choice.good{background:#22c55e;color:#fff}
+.choice.bad{background:#ef4444;color:#fff;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.target{position:absolute;top:18px;width:31%;text-align:center;transition:all .4s;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit}
+.target .face{font-size:54px;display:block}
+.target .word{background:#fff;color:#14204a;border-radius:999px;padding:5px 8px;font-weight:900;direction:ltr;display:inline-block}
+.block{position:absolute;left:50%;transform:translateX(-50%);width:190px;height:34px;border-radius:8px;background:linear-gradient(90deg,#f59e0b,#fbbf24);border:2px solid #92400e;transition:.4s}
+.spell{margin-top:16px;background:#ffffff18;border-radius:22px;padding:16px;text-align:center}
+.slots{direction:ltr;font-size:34px;font-weight:900;letter-spacing:5px;min-height:48px}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr;margin-top:10px}
+.letter{width:48px;height:54px;border:0;border-radius:13px;background:#fbbf24;color:#451a03;font-size:25px;font-weight:900;box-shadow:0 5px 0 #b45309}
+.letter:disabled{opacity:.25;box-shadow:none}
+.msg{text-align:center;font-size:21px;font-weight:900;min-height:34px;margin-top:12px}
+.progress{height:12px;background:#ffffff2b;border-radius:999px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:#22c55e;width:0;transition:.3s}
+.finish{text-align:center;padding:36px 10px}
+.finish .big{font-size:76px}
+.primary{background:#22c55e;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:19px;font-weight:900;margin:6px}
+.note{text-align:center;opacity:.8;margin-top:18px;font-size:14px}
+.flash{max-width:560px;margin:18px auto;perspective:900px}
+.flashInner{position:relative;min-height:320px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flashInner{transform:rotateY(180deg)}
+.faceCard{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;box-shadow:0 14px 34px #0008}
+.faceFront{background:linear-gradient(150deg,#fff,#dbeafe);color:#14204a}
+.faceBack{background:linear-gradient(150deg,#f59e0b,#ec4899);color:#fff;transform:rotateY(180deg)}
+.faceCard .bigW{font-size:clamp(38px,9vw,64px);font-weight:900;direction:ltr;line-height:1.15}
+.faceCard .bigAr{font-size:clamp(34px,8vw,54px);font-weight:900;line-height:1.3}
+.faceCard .unit{opacity:.8;font-weight:700}
+.faceCard .icon{font-size:64px}
+.cardBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cardBtns button{border:0;border-radius:999px;padding:13px 22px;font-size:18px;font-weight:900;background:#fff;color:#14204a}
+.cardBtns .know{background:#22c55e;color:#fff}
+.cardBtns .again{background:#f59e0b;color:#451a03}
+
+/* Subway: words stream downward behind the runner */
+.bgwords{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
+.bgword{position:absolute;top:-12%;font-weight:900;direction:ltr;color:#ffffff8c;text-shadow:0 2px 8px #0008;white-space:nowrap;animation:wordFall linear infinite}
+@keyframes wordFall{from{transform:translateY(0)}to{transform:translateY(430px)}}
+.stage.subway{background:linear-gradient(#f59e0b 0 18%,#78716c 18% 100%)}
+.stage.subway .lanes{z-index:1}
+.stage.subway .lane{border-inline-start:4px dashed #fde68a;background:repeating-linear-gradient(180deg,#0000 0 34px,#ffffff33 34px 44px);animation:laneMove .45s linear infinite}
+@keyframes laneMove{from{background-position-y:0}to{background-position-y:44px}}
+.runner{position:absolute;z-index:4;width:64px;height:92px;transition:left .35s ease;filter:drop-shadow(0 10px 6px #0006)}
+.runner .head{position:absolute;left:22px;top:0;width:24px;height:24px;border-radius:50%;background:#f2c094;border:3px solid #7c2d12}
+.runner .cap{position:absolute;left:19px;top:-4px;width:30px;height:13px;border-radius:16px 16px 4px 4px;background:#dc2626}
+.runner .body{position:absolute;left:27px;top:24px;width:15px;height:34px;border-radius:8px;background:#2563eb;transform:rotate(10deg);transform-origin:top center;animation:bodyBob .28s ease-in-out infinite alternate}
+.runner .arm,.runner .leg{position:absolute;width:9px;border-radius:99px;transform-origin:top center}
+.runner .arm{top:28px;height:30px;background:#f2c094}
+.runner .arm.a1{left:20px;animation:swing .28s ease-in-out infinite alternate}
+.runner .arm.a2{left:40px;animation:swing .28s ease-in-out infinite alternate-reverse}
+.runner .leg{top:54px;height:36px;background:#111827}
+.runner .leg.l1{left:23px;animation:swing .28s ease-in-out infinite alternate-reverse}
+.runner .leg.l2{left:37px;animation:swing .28s ease-in-out infinite alternate}
+.runner .shoe{position:absolute;bottom:-3px;left:-3px;width:16px;height:7px;border-radius:99px;background:#fff}
+@keyframes swing{from{transform:rotate(42deg)}to{transform:rotate(-42deg)}}
+@keyframes bodyBob{from{transform:rotate(7deg) translateY(0)}to{transform:rotate(13deg) translateY(3px)}}
+.runnerWrap{animation:runBob .28s ease-in-out infinite alternate}
+@keyframes runBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.runner.jumping{animation:laneJump .48s ease}
+@keyframes laneJump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-54px) scale(1.08) rotate(-4deg)}65%{transform:translateY(-54px) scale(1.08) rotate(4deg)}100%{transform:translateY(0) scale(1)}}
+/* Racing: same downward-scrolling words + moving lane stripes as Subway */
+.stage.race{background:linear-gradient(#166534 0 12%,#3f3f46 12% 100%)}
+.stage.race .lanes{z-index:1}
+.stage.race .lane{border-inline-start:4px dashed #fde68a;background:repeating-linear-gradient(180deg,#0000 0 34px,#ffffff33 34px 44px);animation:laneMove .35s linear infinite}
+.hero.car{font-size:88px;animation:carVibe .18s ease-in-out infinite alternate}
+@keyframes carVibe{from{margin-bottom:0}to{margin-bottom:3px}}
+.hero.car.steerL{transform:rotate(-10deg)}
+.hero.car.steerR{transform:rotate(10deg)}
+/* Shooting: 3D gun, fixed base, barrel pivots to aim left/centre/right */
+.gunWrap{position:absolute;left:50%;bottom:6px;width:170px;height:168px;transform:translateX(-50%);z-index:4;perspective:520px;pointer-events:none}
+.gunBase{position:absolute;left:50%;bottom:0;width:124px;height:36px;transform:translateX(-50%);border-radius:50% 50% 14px 14px;background:radial-gradient(ellipse at 50% 28%,#9ca3af,#374151 55%,#030712);box-shadow:0 12px 16px #0009,inset 0 3px 5px #ffffff88}
+.gunPost{position:absolute;left:50%;bottom:20px;width:20px;height:34px;transform:translateX(-50%);border-radius:5px;background:linear-gradient(90deg,#111827,#d1d5db 45%,#6b7280 70%,#030712);box-shadow:2px 3px 6px #0008}
+.gunPivot{position:absolute;left:50%;bottom:48px;width:0;height:0;transform-origin:0 0;transition:transform .38s cubic-bezier(.34,1.4,.64,1)}
+.gunPivot .barrel{position:absolute;left:-11px;bottom:18px;width:22px;height:98px;border-radius:9px 9px 3px 3px;background:linear-gradient(90deg,#030712,#4b5563 28%,#f9fafb 48%,#6b7280 68%,#111827);box-shadow:5px 6px 10px #0009,inset -3px 0 5px #000a;transform:rotateX(7deg)}
+.gunPivot .muzzle{position:absolute;left:-16px;bottom:112px;width:32px;height:19px;border-radius:6px;background:linear-gradient(90deg,#111827,#9ca3af 45%,#e5e7eb 55%,#1f2937);box-shadow:4px 5px 8px #0009}
+.gunPivot .sight{position:absolute;left:-3px;bottom:128px;width:6px;height:13px;border-radius:3px;background:#dc2626;box-shadow:0 0 6px #dc2626}
+.gunPivot .gunBody{position:absolute;left:-28px;bottom:-14px;width:56px;height:44px;border-radius:12px 12px 7px 7px;background:linear-gradient(135deg,#6b7280,#1f2937 45%,#030712);box-shadow:6px 8px 12px #000a,inset 2px 2px 5px #ffffff66;transform:rotateX(10deg)}
+.gunPivot .grip{position:absolute;left:-9px;bottom:-40px;width:18px;height:32px;border-radius:6px;background:linear-gradient(90deg,#451a03,#92400e 50%,#290f02);box-shadow:4px 5px 8px #0009}
+.gunPivot .flash{position:absolute;left:-25px;bottom:126px;font-size:46px;line-height:1;opacity:0;filter:drop-shadow(0 0 10px #f59e0b)}
+.gunPivot .flash.boom{animation:boom .45s ease}
+@keyframes boom{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:scale(1.6) rotate(24deg)}}
+
+/* NEW 1-4: word gates descend toward the boy/car — jump/move before they pass */
+.target.approaching{animation:approach linear forwards;will-change:transform}
+.target.approaching.frozen{animation-play-state:paused}
+@keyframes approach{from{transform:translateY(0) scale(.82)}to{transform:translateY(178px) scale(1.08)}}
+.deadline{position:absolute;left:0;right:0;bottom:104px;border-top:4px dashed #ef4444;z-index:2;pointer-events:none}
+.deadline span{position:absolute;right:8px;top:-24px;background:#ef4444;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;direction:rtl}
+.runner.crash{animation:crashShake .45s ease}
+@keyframes crashShake{20%{transform:translateX(-8px) rotate(-7deg)}45%{transform:translateX(8px) rotate(7deg)}70%{transform:translateX(-5px)}}
+.hero.car.crash{animation:crashShake .45s ease}
+/* NEW 1-4 Shooting: REAR view of the gun (we see its back), held at bottom centre,
+   barrel pointing away up-screen; whole gun tilts left/right to aim where student presses */
+.gunWrap{width:200px;height:196px;bottom:0}
+.gunPivot{left:50%;bottom:2px;width:130px;height:190px;margin-left:-65px;transform-origin:50% 94%;transition:transform .34s cubic-bezier(.34,1.35,.64,1)}
+.rearSlide{position:absolute;left:50%;top:8px;width:96px;height:122px;margin-left:-48px;clip-path:polygon(36% 0,64% 0,82% 100%,18% 100%);background:linear-gradient(90deg,#030712,#374151 24%,#9ca3af 42%,#f9fafb 50%,#6b7280 60%,#1f2937 82%,#030712);box-shadow:0 14px 18px #0009}
+.rearSlide:before{content:"";position:absolute;left:50%;top:0;width:10px;height:100%;margin-left:-5px;background:linear-gradient(180deg,#111827,#4b5563)}
+.muzzleRear{position:absolute;left:50%;top:0;width:40px;height:21px;margin-left:-20px;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#000 0 34%,#4b5563 38% 58%,#d1d5db 62% 78%,#111827 82%);box-shadow:0 3px 7px #000a;z-index:2}
+.rearSight{position:absolute;top:16px;width:11px;height:24px;border-radius:3px;background:#111827;box-shadow:inset 0 0 0 2px #4b5563;z-index:3}
+.rearSight.l{left:38px}.rearSight.r{right:38px}
+.rearDot{position:absolute;left:50%;top:34px;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#dc2626;box-shadow:0 0 8px #dc2626;z-index:3}
+.gripRear{position:absolute;left:50%;bottom:0;width:66px;height:88px;margin-left:-33px;border-radius:12px 12px 18px 18px;background:repeating-linear-gradient(180deg,#292524 0 11px,#44403c 11px 14px);box-shadow:6px 8px 14px #000a,inset 4px 0 7px #ffffff33,inset -5px 0 8px #000}
+.hand{position:absolute;bottom:4px;width:31px;height:46px;border-radius:50% 50% 44% 44%;background:radial-gradient(circle at 40% 32%,#f6c79b,#d99a63 70%,#b97a45);box-shadow:3px 5px 9px #0008;z-index:2}
+.hand.l{left:27px;transform:rotate(14deg)}.hand.r{right:27px;transform:rotate(-14deg)}
+.gunPivot .flash{left:50%;bottom:auto;top:-26px;margin-left:-23px;font-size:50px}
+
+/* ===== Animated 3D game icons (not boring cards) ===== */
+.grid{perspective:900px}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 16px 28px #0008,inset 0 2px 3px #ffffff88,inset 0 -14px 24px #0005;border:2px solid #ffffff55}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 12%,#ffffff66,transparent 42%),linear-gradient(180deg,transparent 55%,#0004);pointer-events:none}
+.card:hover{transform:translateY(-4px) rotateX(4deg)}
+.ico3d{position:relative;display:block;height:96px;margin:2px auto 4px;transform-style:preserve-3d;animation:icoFloat 2.2s ease-in-out infinite alternate;filter:drop-shadow(0 14px 10px #0007)}
+@keyframes icoFloat{from{transform:translateY(3px) rotateX(8deg) rotateY(-7deg)}to{transform:translateY(-7px) rotateX(-4deg) rotateY(7deg)}}
+.ico3d .shadow{position:absolute;left:50%;bottom:2px;width:76px;height:16px;margin-left:-38px;border-radius:50%;background:#0007;filter:blur(3px)}
+.ico3d .big{position:absolute;left:50%;top:2px;transform:translateX(-50%);font-size:66px;line-height:1;text-shadow:0 4px 0 #0005,0 10px 14px #0008}
+.ico3d .orbit{position:absolute;inset:8px 12px;border:3px dashed #ffffffaa;border-radius:50%;transform:rotateX(68deg);animation:spin3d 5s linear infinite}
+@keyframes spin3d{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.ico3d .spark{position:absolute;font-size:22px;animation:sparkPop 1.4s ease-in-out infinite alternate}
+@keyframes sparkPop{from{transform:scale(.7) rotate(-12deg);opacity:.6}to{transform:scale(1.25) rotate(14deg);opacity:1}}
+.ico3d.subway .track{position:absolute;left:50%;bottom:4px;width:92px;height:62px;margin-left:-46px;background:repeating-linear-gradient(180deg,#334155 0 10px,#fde68a 10px 13px);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);animation:trackMove .5s linear infinite}
+@keyframes trackMove{to{background-position-y:13px}}
+.ico3d.shoot .big{animation:aimSway 1.6s ease-in-out infinite alternate}
+@keyframes aimSway{from{transform:translateX(-58%) rotate(-13deg)}to{transform:translateX(-42%) rotate(13deg)}}
+.ico3d.plane .big{animation:planeFly 1.8s ease-in-out infinite alternate}
+@keyframes planeFly{from{transform:translate(-68%,8px) rotate(-8deg)}to{transform:translate(-32%,-8px) rotate(8deg)}}
+.ico3d.rescue .wellMini{position:absolute;left:50%;bottom:4px;width:92px;height:48px;margin-left:-46px;border-radius:0 0 20px 20px;background:repeating-linear-gradient(0deg,#78716c 0 10px,#57534e 10px 12px);border:3px solid #44403c;overflow:hidden}
+.ico3d.rescue .waterMini{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,#7dd3fc,#0284c7);animation:waterBob 1.2s ease-in-out infinite alternate}
+@keyframes waterBob{from{height:42%}to{height:66%}}
+.ico3d.rescue .big{font-size:52px;top:-4px;animation:dogBob 1.2s ease-in-out infinite alternate}
+@keyframes dogBob{from{transform:translateX(-50%) translateY(5px)}to{transform:translateX(-50%) translateY(-5px)}}
+
+/* ===== Top-down car, nose pointing UP ===== */
+.carTop{position:absolute;z-index:4;width:62px;height:104px;transition:left .35s ease;filter:drop-shadow(0 12px 8px #0008);animation:carVibe .18s ease-in-out infinite alternate}
+.carTop .carBody{position:absolute;inset:4px 5px;border-radius:26px 26px 18px 18px;background:linear-gradient(90deg,#7f1d1d,#ef4444 28%,#fca5a5 50%,#dc2626 72%,#7f1d1d);box-shadow:inset 0 4px 6px #ffffff99,inset 0 -10px 14px #0007}
+.carTop .windshield{position:absolute;left:12px;right:12px;top:24px;height:24px;border-radius:12px 12px 5px 5px;background:linear-gradient(180deg,#e0f2fe,#38bdf8);box-shadow:inset 0 3px 4px #fff}
+.carTop .roof{position:absolute;left:11px;right:11px;top:50px;height:28px;border-radius:8px;background:linear-gradient(90deg,#991b1b,#f87171 50%,#991b1b)}
+.carTop .rearGlass{position:absolute;left:14px;right:14px;bottom:12px;height:13px;border-radius:4px 4px 10px 10px;background:#7dd3fc}
+.carTop .light{position:absolute;top:5px;width:13px;height:9px;border-radius:50%;background:#fef08a;box-shadow:0 0 12px 4px #fde047}
+.carTop .light.l{left:9px}.carTop .light.r{right:9px}
+.carTop .tail{position:absolute;bottom:4px;width:12px;height:6px;border-radius:3px;background:#7f1d1d}
+.carTop .tail.l{left:10px}.carTop .tail.r{right:10px}
+.carTop .wheel{position:absolute;width:11px;height:24px;border-radius:5px;background:#111827;box-shadow:inset 0 0 0 3px #374151}
+.carTop .wheel.fl{left:-2px;top:16px}.carTop .wheel.fr{right:-2px;top:16px}
+.carTop .wheel.bl{left:-2px;bottom:14px}.carTop .wheel.br{right:-2px;bottom:14px}
+.carTop.steerL{transform:rotate(-11deg)}.carTop.steerR{transform:rotate(11deg)}
+.carTop.crash{animation:crashShake .45s ease}
+.ico3d.race .carTop{left:50%;top:0;margin-left:-31px;transform:scale(.82)}
+.ico3d.race .roadMini{position:absolute;left:50%;bottom:0;width:104px;height:88px;margin-left:-52px;background:repeating-linear-gradient(180deg,#3f3f46 0 16px,#fde68a 16px 20px);clip-path:polygon(34% 0,66% 0,100% 100%,0 100%);animation:trackMove .45s linear infinite}
+
+/* ===== Rescue the dog: stone in a water well, water rising ===== */
+.stage.rescue{background:linear-gradient(#bae6fd 0 26%,#78716c 26%)}
+.well{position:absolute;left:50%;bottom:0;width:min(430px,88%);height:292px;/* JS sets height = stones x stone height */transform:translateX(-50%);border-left:34px solid #57534e;border-right:34px solid #57534e;background:repeating-linear-gradient(0deg,#a8a29e 0 26px,#78716c 26px 30px);box-shadow:inset 0 0 44px #0009;overflow:hidden}
+.well:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 52px,#0003 52px 55px);pointer-events:none;z-index:5}
+.water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,#7dd3fccc,#0284c7e6 45%,#075985);transition:height .12s linear;z-index:2}
+.water:before{content:"〰〰〰〰〰〰〰〰";position:absolute;top:-13px;left:0;right:0;color:#bae6fd;font-size:19px;letter-spacing:2px;white-space:nowrap;animation:waveMove .7s linear infinite alternate}
+@keyframes waveMove{from{transform:translateX(-8px)}to{transform:translateX(8px)}}
+.stoneStack{position:absolute;left:50%;bottom:0;width:128px;margin-left:-64px;z-index:3;display:flex;flex-direction:column-reverse}
+.stone{height:var(--stoneH,26px);flex:0 0 var(--stoneH,26px);margin:0;border-radius:46% 54% 42% 58%/70% 76% 30% 34%;background:radial-gradient(ellipse at 38% 28%,#a8a29e,#57534e 55%,#292524);border:2px solid #1c1917;box-shadow:inset 0 3px 4px #fff7,0 4px 6px #000a;animation:stoneDrop .45s ease}
+@keyframes stoneDrop{from{transform:translateY(-46px) scale(.8);opacity:.4}to{transform:none;opacity:1}}
+.stone.ghost{opacity:.30;background:transparent;border:2px dashed #e7e5e4;box-shadow:none;animation:none}
+.stone.justPlaced{animation:stoneDrop .45s ease}
+.stoneCount{position:absolute;top:80px;left:50%;transform:translateX(-50%);z-index:6;background:#0009;color:#fff;border-radius:999px;padding:3px 14px;font-weight:900;font-size:15px;white-space:nowrap;direction:rtl}
+.dogWrap{position:absolute;left:50%;width:130px;margin-left:-65px;text-align:center;display:flex;flex-direction:column;align-items:center;z-index:4;transition:bottom .5s cubic-bezier(.34,1.4,.64,1)}
+.dogWrap .dog{font-size:74px;line-height:1;display:block;animation:dogBob 1s ease-in-out infinite alternate;filter:drop-shadow(0 8px 6px #0008)}
+.dogWrap .sos{background:#dc2626;color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:14px}
+.dogWrap.drowning .dog{animation:drown .8s ease forwards}
+@keyframes drown{to{transform:translateY(44px) rotate(16deg);opacity:.25}}
+.rescueHearts{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#0009;border-radius:999px;padding:6px 18px;font-size:27px;letter-spacing:3px;white-space:nowrap}
+.waterTimer{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:6;width:min(340px,76%);height:13px;border-radius:999px;background:#ffffff55;overflow:hidden}
+.waterTimer i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);width:100%}
+
+/* ===== Plane: steering wheel (مقود) flies the plane into the correct word balloon ===== */
+.stage.sky{background:linear-gradient(#0369a1,#38bdf8 55%,#bae6fd)}
+.cloud{position:absolute;font-size:44px;opacity:.85;z-index:1;animation:cloudDrift linear infinite;pointer-events:none}
+@keyframes cloudDrift{from{transform:translateX(110px)}to{transform:translateX(-480px)}}
+.balloon{position:absolute;top:14px;width:31%;text-align:center;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit;animation:balloonBob 1.6s ease-in-out infinite alternate}
+.balloon .face{font-size:56px;display:block;filter:drop-shadow(0 8px 6px #0006)}
+.balloon .word{background:#fff;color:#14204a;border-radius:999px;padding:5px 8px;font-weight:900;direction:ltr;display:inline-block;font-size:19px;box-shadow:0 5px 10px #0005}
+@keyframes balloonBob{from{transform:translateY(0)}to{transform:translateY(12px)}}
+.balloon.popped{animation:popOut .45s ease forwards}
+@keyframes popOut{40%{transform:scale(1.35)}100%{transform:scale(0) rotate(30deg);opacity:0}}
+.planeHero{position:absolute;z-index:4;font-size:66px;line-height:1;transform:rotate(-45deg);transition:left .55s cubic-bezier(.34,1.2,.64,1),bottom .55s cubic-bezier(.34,1.2,.64,1);filter:drop-shadow(0 10px 8px #0007);pointer-events:none}
+.planeHero.crash{animation:crashShake .45s ease}
+.burst{position:absolute;z-index:6;font-size:40px;pointer-events:none;animation:burstPop .8s ease forwards}
+@keyframes burstPop{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.4);opacity:1}100%{transform:scale(1.5) translateY(-20px);opacity:0}}
+.wheelWrap{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:5;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.steerWheel{position:relative;width:118px;height:118px;margin:auto;border-radius:50%;border:15px solid #1f2937;background:radial-gradient(circle,#475569 0 26%,transparent 27%);box-shadow:0 12px 20px #000a,inset 0 0 0 4px #9ca3af,inset 0 6px 10px #ffffff66;cursor:grab;transition:transform .45s cubic-bezier(.34,1.35,.64,1)}
+.steerWheel:active{cursor:grabbing}
+.steerWheel:before,.steerWheel:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,#111827,#6b7280,#111827);border-radius:99px}
+.steerWheel:before{width:92px;height:14px;transform:translate(-50%,-50%)}
+.steerWheel:after{width:14px;height:58px;transform:translate(-50%,-8%)}
+.steerWheel .hub{position:absolute;left:50%;top:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#fca5a5,#dc2626 60%,#7f1d1d);box-shadow:0 4px 8px #0009,inset 0 2px 3px #fff9;z-index:2}
+.steerWheel .gripMark{position:absolute;left:50%;top:-13px;width:14px;height:22px;margin-left:-7px;border-radius:6px;background:#f59e0b;box-shadow:0 2px 5px #0008;z-index:2}
+.wheelHint{margin-top:1px;background:#0009;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:900;display:inline-block;direction:rtl}
+
+/* ===== Football penalty: kick the ball into the goal with the correct word ===== */
+.stage.football{background:repeating-linear-gradient(90deg,#16a34a 0 64px,#15803d 64px 128px)}
+.stage.football:before{content:"";position:absolute;left:0;right:0;top:56%;border-top:4px solid #ffffffcc;z-index:1}
+.stage.football:after{content:"";position:absolute;left:50%;top:56%;width:130px;height:130px;margin-left:-65px;border:4px solid #ffffffcc;border-radius:50%;z-index:1}
+.goal{position:absolute;top:16px;width:30%;height:128px;z-index:2;cursor:pointer;font-family:inherit;background:repeating-linear-gradient(0deg,#ffffff55 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,#ffffff55 0 2px,transparent 2px 16px),linear-gradient(180deg,#0ea5e955,#14532d88);border:7px solid #fff;border-bottom:0;border-radius:10px 10px 0 0;box-shadow:0 10px 18px #0007,inset 0 -18px 24px #0006;padding:0}
+.goal .word{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff;color:#14204a;border-radius:999px;padding:4px 10px;font-weight:900;direction:ltr;font-size:19px;white-space:nowrap;box-shadow:0 5px 10px #0005}
+.goal.netShake{animation:netShake .5s ease}
+@keyframes netShake{25%{transform:skewX(3deg)}55%{transform:skewX(-3deg)}80%{transform:skewX(1.5deg)}}
+.keeper{position:absolute;top:86px;left:50%;margin-left:-30px;font-size:58px;z-index:3;transition:left .5s cubic-bezier(.34,1.3,.64,1),transform .5s;filter:drop-shadow(0 8px 6px #0008);pointer-events:none}
+.ballKick{position:absolute;left:50%;bottom:30px;margin-left:-27px;font-size:54px;line-height:1;z-index:4;transition:transform .62s cubic-bezier(.3,.7,.4,1);filter:drop-shadow(0 10px 8px #0008);pointer-events:none}
+.goalText{position:absolute;left:50%;top:158px;transform:translateX(-50%);z-index:6;font-size:44px;font-weight:900;color:#fef08a;text-shadow:0 3px 0 #b45309,0 8px 16px #000a;direction:rtl;white-space:nowrap;animation:goalPop .7s ease}
+@keyframes goalPop{0%{transform:translateX(-50%) scale(.3) rotate(-8deg);opacity:0}60%{transform:translateX(-50%) scale(1.25) rotate(3deg);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+
+/* ===== Golden fish: swimming fish carry the words, catch the correct one in the net ===== */
+.stage.sea{background:linear-gradient(#0ea5e9,#0369a1 55%,#082f49)}
+.stage.sea:before{content:"🪸 🐚 🪸 🐚 🪸";position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:34px;letter-spacing:26px;z-index:1}
+.bubble{position:absolute;bottom:-24px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffffdd,#7dd3fc66 60%,transparent);z-index:1;animation:bubbleUp linear infinite;pointer-events:none}
+@keyframes bubbleUp{from{transform:translateY(0)}to{transform:translateY(-380px)}}
+.fishTarget{position:absolute;width:31%;text-align:center;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit;animation:swimX ease-in-out infinite alternate}
+.fishTarget .face{font-size:62px;display:block;filter:drop-shadow(0 8px 6px #0007)}
+.fishTarget .word{background:#fef08a;color:#713f12;border-radius:999px;padding:4px 10px;font-weight:900;direction:ltr;display:inline-block;font-size:19px;box-shadow:0 5px 10px #0005}
+@keyframes swimX{from{transform:translateX(-16px) translateY(0) rotate(-3deg)}to{transform:translateX(16px) translateY(-10px) rotate(3deg)}}
+.fishTarget.caught{animation:caughtSpin .6s ease forwards}
+@keyframes caughtSpin{50%{transform:scale(1.25) rotate(14deg)}100%{transform:scale(0) rotate(70deg) translateY(60px);opacity:0}}
+.fishTarget.escaped{animation:escapeDart .55s ease forwards}
+@keyframes escapeDart{to{transform:translateX(130px) scale(.7);opacity:.25}}
+.netCatch{position:absolute;left:50%;bottom:16px;margin-left:-34px;font-size:68px;z-index:4;transition:transform .5s cubic-bezier(.34,1.3,.64,1);filter:drop-shadow(0 10px 8px #0008);pointer-events:none}
+.ico3d.football .big{animation:ballBounce 1.1s ease-in-out infinite alternate}
+@keyframes ballBounce{from{transform:translateX(-50%) translateY(10px) rotate(0)}to{transform:translateX(-50%) translateY(-12px) rotate(120deg)}}
+.ico3d.fish .big{animation:fishSwim 1.5s ease-in-out infinite alternate}
+@keyframes fishSwim{from{transform:translateX(-64%) translateY(4px) rotate(-5deg)}to{transform:translateX(-36%) translateY(-6px) rotate(5deg)}}
+@media(max-width:560px){.steerWheel{width:100px;height:100px;border-width:13px}.planeHero{font-size:54px}.balloon .face{font-size:46px}.goal{height:112px}.keeper{font-size:48px;top:76px}.fishTarget .face{font-size:50px}}
+
+
+/* ===== v2: bright colours, animated backgrounds, unit levels, penalty stars ===== */
+body{background:linear-gradient(125deg,#ff9a3d,#ff3d7f 28%,#7c3aed 55%,#06b6d4 80%,#22c55e);background-size:320% 320%;animation:bgFlow 16s ease infinite;overflow-x:hidden}
+@keyframes bgFlow{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+body:before{content:"⭐ ✨ 🎈 ⭐ ✨ 🎈 ⭐ ✨ 🎈 ⭐ ✨ 🎈";position:fixed;top:-10px;left:0;right:0;text-align:center;font-size:30px;letter-spacing:34px;opacity:.55;pointer-events:none;animation:floatDown 9s ease-in-out infinite alternate;z-index:0}
+@keyframes floatDown{from{transform:translateY(-6px) rotate(-1deg)}to{transform:translateY(26px) rotate(1.5deg)}}
+.wrap{position:relative;z-index:1}
+h1{text-shadow:0 3px 0 #b45309,0 8px 22px #0009;animation:titleBob 2.4s ease-in-out infinite alternate}
+@keyframes titleBob{from{transform:scale(1)}to{transform:scale(1.035) rotate(-.6deg)}}
+.sub{font-weight:800;text-shadow:0 2px 8px #0008}
+select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
+#unitSel{background:linear-gradient(90deg,#fef08a,#fde047);color:#713f12}
+.note{font-weight:900;text-shadow:0 2px 8px #0009}
+.levelBanner{margin:12px auto 0;max-width:760px;background:linear-gradient(90deg,#facc15,#fb923c,#f472b6);color:#431407;border:3px solid #fff;border-radius:999px;padding:10px 16px;font-weight:900;font-size:clamp(16px,4vw,21px);box-shadow:0 12px 24px #0008;animation:bannerGlow 1.6s ease-in-out infinite alternate;direction:ltr}
+@keyframes bannerGlow{from{filter:brightness(1)}to{filter:brightness(1.18)}}
+.stage{border:4px solid #ffffffcc}
+.stage.football{background:repeating-linear-gradient(90deg,#22c55e 0 64px,#16a34a 64px 128px),linear-gradient(#38bdf8,#38bdf8);background-size:auto,100% 34%;background-repeat:repeat,no-repeat;animation:pitchFlow 3s linear infinite}
+@keyframes pitchFlow{to{background-position:128px 0,0 0}}
+.crowd{position:absolute;top:0;left:0;right:0;height:44px;z-index:0;font-size:26px;letter-spacing:6px;white-space:nowrap;overflow:hidden;background:linear-gradient(180deg,#312e81,#7c3aed);animation:crowdBounce .55s ease-in-out infinite alternate;text-align:center}
+@keyframes crowdBounce{from{transform:translateY(0)}to{transform:translateY(4px)}}
+.stage.football .goal{top:50px}
+.keeper{top:118px}
+.goalText{top:190px}
+/* penalty player seen from BACK: generic figure, jersey name+number only, no face */
+.playerBack{position:absolute;left:50%;bottom:6px;width:96px;height:158px;margin-left:-118px;z-index:4;pointer-events:none;filter:drop-shadow(0 12px 9px #0009);animation:playerIdle .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes playerIdle{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-5px) rotate(1.6deg)}}
+.playerBack.kicking{animation:playerKick .62s ease}
+@keyframes playerKick{30%{transform:translate(26px,-8px) rotate(7deg)}60%{transform:translate(44px,0) rotate(-4deg)}}
+.playerBack .pHead{position:absolute;left:50%;top:0;width:38px;height:40px;margin-left:-19px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 50% 18%,#3f2a1d 0 58%,#8a5a33 60% 78%,#6b4226);box-shadow:inset 0 -6px 8px #0006}
+.playerBack .pHair{position:absolute;left:50%;top:-3px;width:40px;height:24px;margin-left:-20px;border-radius:50% 50% 38% 38%;background:var(--hair,#111827)}
+.playerBack .pJersey{position:absolute;left:50%;top:38px;width:76px;height:72px;margin-left:-38px;border-radius:16px 16px 8px 8px;background:var(--jersey);border:3px solid #ffffffcc;box-shadow:inset 0 -14px 18px #0006,inset 0 6px 8px #fff8;text-align:center;color:#fff}
+.playerBack .pName{display:block;margin:7px 4px 0;font-size:13px;font-weight:900;letter-spacing:1.5px;background:#00000055;border-radius:99px;text-shadow:0 2px 3px #000;direction:ltr}
+.playerBack .pNum{display:block;font-size:38px;font-weight:900;line-height:1;text-shadow:0 3px 0 #0008;direction:ltr}
+.playerBack .pArm{position:absolute;top:44px;width:17px;height:58px;border-radius:99px;background:var(--jersey);border:2px solid #ffffff88;transform-origin:50% 8px;animation:armSwing .7s ease-in-out infinite alternate}
+.playerBack .pArm.l{left:2px;transform:rotate(24deg)}.playerBack .pArm.r{right:2px;transform:rotate(-24deg);animation-delay:.35s}
+@keyframes armSwing{from{rotate:-9deg}to{rotate:9deg}}
+.playerBack .pShorts{position:absolute;left:50%;top:106px;width:62px;height:26px;margin-left:-31px;border-radius:6px 6px 12px 12px;background:var(--shorts,#111827);border:2px solid #ffffff77}
+.playerBack .pLeg{position:absolute;top:128px;width:16px;height:30px;border-radius:99px;background:linear-gradient(180deg,#8a5a33,#6b4226);transform-origin:50% 4px}
+.playerBack .pLeg.l{left:26px}.playerBack .pLeg.r{right:26px}
+.playerBack.kicking .pLeg.r{animation:legKick .62s ease}
+@keyframes legKick{35%{transform:rotate(-72deg)}70%{transform:rotate(18deg)}}
+.playerTag{position:absolute;left:50%;bottom:166px;margin-left:-118px;width:96px;text-align:center;z-index:5;background:#111827dd;color:#fde047;border:2px solid #fde047;border-radius:999px;padding:3px 4px;font-weight:900;font-size:14px;direction:ltr;animation:sparkPop 1.2s ease-in-out infinite alternate}
+/* animated player icon on home card: mini back-jersey cycling stars */
+.ico3d.football .big{font-size:44px;left:auto;right:2px;top:34px;transform:none}
+.miniPlayer{position:absolute;left:50%;top:0;width:58px;height:88px;margin-left:-40px;animation:playerIdle .7s ease-in-out infinite alternate;filter:drop-shadow(0 10px 8px #0008)}
+.miniPlayer .pHead{position:absolute;left:50%;top:0;width:24px;height:25px;margin-left:-12px;border-radius:50%;background:radial-gradient(circle at 50% 18%,#3f2a1d 0 58%,#8a5a33 60%)}
+.miniPlayer .pJersey{position:absolute;left:50%;top:23px;width:50px;height:48px;margin-left:-25px;border-radius:11px;background:var(--jersey);border:2px solid #fff;text-align:center;color:#fff;box-shadow:inset 0 -9px 12px #0006}
+.miniPlayer .pName{display:block;margin:4px 2px 0;font-size:8.5px;font-weight:900;letter-spacing:.6px;background:#00000055;border-radius:99px;text-shadow:0 1px 2px #000;direction:ltr}
+.miniPlayer .pNum{display:block;font-size:24px;font-weight:900;line-height:1;text-shadow:0 2px 0 #0008;direction:ltr}
+.miniPlayer .pShorts{position:absolute;left:50%;top:69px;width:40px;height:16px;margin-left:-20px;border-radius:5px;background:var(--shorts,#111827)}
+.starCycle{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);background:#111827cc;color:#fde047;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900;white-space:nowrap;direction:ltr}
+@media(max-width:560px){.playerBack{margin-left:-104px;transform:scale(.88)}.playerTag{margin-left:-104px}.ballKick{margin-left:-10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <section id="home">
+  <header><h1>🎮 TTO Voc 5–8</h1><div class="sub">Team Together Oman • صفوف 5 إلى 8 فقط • 726 كلمة من الكتب<br>العب، اكسب، واحفظ معنى الكلمة وتهجئتها</div></header>
+  <div class="controls">
+    <select id="grade" aria-label="الصف"></select>
+    <select id="sem" aria-label="الترم"><option value="0">🌱 فصل التأسيس</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select>
+    <select id="unitSel" aria-label="المستوى باسم الوحدة"></select>
+  </div>
+  <div class="modeBar" id="modeBar" role="group" aria-label="طريقة اللعب">
+    <button class="modeBtn" data-mode="listen">🔊 بالسمع</button>
+    <button class="modeBtn" data-mode="arabic">📖 بالمعنى العربي</button>
+    <button class="modeBtn" data-mode="spelling">🔤 بترتيب الحروف</button>
+  </div>
+  <div id="count" class="note"></div>
+  <div class="levelBanner" id="levelBanner"></div>
+  <button class="cardsBtn" id="openCards">🃏 بطاقات الكلمات — Vocabulary Cards</button>
+  <div class="grid" id="games"></div>
+  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • اختر: بالسمع 🔊 أو بالمعنى العربي 📖 أو بترتيب الحروف 🔤</p>
+ </section>
+
+ <section id="cards" class="hidden">
+  <div class="topbar">
+    <button class="back" id="cardsBack">← الألعاب</button>
+    <span class="pill">🃏 بطاقات الكلمات</span>
+    <span class="pill" id="cardPos"></span>
+    <span class="pill" id="cardKnown"></span>
+  </div>
+  <div class="progress"><i id="cardBar"></i></div>
+  <div class="flash" id="flash"><div class="flashInner">
+    <div class="faceCard faceFront"><div class="icon" id="cardIcon"></div><div class="bigW" id="cardWord"></div><div class="unit" id="cardUnit"></div><div>اضغط لقلب البطاقة 👆</div></div>
+    <div class="faceCard faceBack"><div class="bigAr" id="cardAr"></div><div class="bigW" id="cardWord2" style="font-size:30px"></div></div>
+  </div></div>
+  <div class="cardBtns">
+    <button id="cardPrev">⬅ السابق</button>
+    <button id="cardSpeak">🔊 اسمع</button>
+    <button class="again" id="cardAgain">🔁 لسه بحفظها</button>
+    <button class="know" id="cardKnow">✅ حفظتها</button>
+    <button id="cardNext">التالي ➡</button>
+    <button id="cardShuffle">🔀 اخلط</button>
+  </div>
+ </section>
+
+ <section id="play" class="hidden">
+  <div class="topbar">
+    <button class="back" id="back">← الألعاب</button>
+    <span class="pill" id="gameName"></span>
+    <span class="pill" id="score">⭐ 0</span>
+    <span class="pill" id="hearts">❤️❤️❤️❤️</span>
+    <span class="pill" id="round">1 / 10</span>
+  </div>
+  <div class="progress"><i id="bar"></i></div>
+  <div class="prompt"><small id="promptLabel">ما الكلمة الإنجليزية التي تعني؟</small><div class="ar" id="meaning"></div><button class="listenBtn hidden" id="listenBtn">🔊 اسمع الكلمة</button><div class="hint" id="unit"></div></div>
+  <div class="stage" id="stage"></div>
+  <div class="choices" id="choices"></div>
+  <div class="spell hidden" id="spell">
+    <b>✍️ الآن رتّب حروف الكلمة</b>
+    <div class="slots" id="slots"></div>
+    <div class="letters" id="letters"></div>
+    <div class="cardBtns"><button id="spellSpeak">🔊 اسمع الكلمة</button></div>
+  </div>
+  <div class="msg" id="msg"></div>
+ </section>
+
+ <section id="finish" class="hidden finish">
+   <div class="big">🏆</div><h2 id="finishTitle"></h2><p id="finishText"></p><p id="finishWords" dir="ltr" style="font-weight:800"></p>
+   <button class="primary" id="again">العب مرة أخرى</button>
+   <button class="primary" id="homeBtn">كل الألعاب</button>
+ </section>
+</div>
+<script src="vocab_data.js"></script>
+<script>
+const APP={prefix:'vg58',defGrade:'5'};
+const GAMES=[
+ {id:'subway',name:'Subway الكلمات',ico:'🏃',desc:'اقفز للكلمة الصح قبل ما تعدّيك!',cls:'g-subway',stage:'road',hero:'🏃'},
+ {id:'shoot',name:'Shooting',ico:'🎯',desc:'شوف ظهر المسدس وصوّب يمين وشمال',cls:'g-shoot',stage:'',hero:'🔫'},
+ {id:'race',name:'سباق السيارات',ico:'🏎️',desc:'الكلمات فوقك… اتحرك قبل ما تعدّيك!',cls:'g-race',stage:'road',hero:'🏎️'},
+ {id:'tower',name:'إنقاذ الكلب 🐶',ico:'🐶',desc:'كل كلمة صحيحة حجر يرفع الكلب قبل ما يغرق!',cls:'g-tower',stage:'rescue',hero:'🐶'},
+ {id:'plane',name:'الطيارة',ico:'✈️',desc:'لفّ مقود الطيارة واصدم الكلمة الصحيحة!',cls:'g-plane',stage:'sky',hero:'✈️'},
+ {id:'football',name:'ضربة جزاء الكلمات ⚽',ico:'⚽',desc:'شوط الكرة في مرمى الكلمة الصحيحة!',cls:'g-football',stage:'football',hero:'⚽'},
+ {id:'fish',name:'صيد السمك الذهبي 🐠',ico:'🐠',desc:'اصطاد السمكة اللي شايلة الكلمة الصحيحة!',cls:'g-fish',stage:'sea',hero:'🎣'},
+ {id:'rocket',name:'صاروخ الكلمات 🚀',ico:'🚀',desc:'طيّر الصاروخ لكوكب الكلمة الصحيحة!',cls:'g-rocket',stage:'space',hero:'🚀'},
+ {id:'basket',name:'كرة سلة الكلمات 🏀',ico:'🏀',desc:'ارمِ الكرة في سلة الكلمة الصحيحة!',cls:'g-basket',stage:'court',hero:'🏀'},
+ {id:'ninja',name:'نينجا الفواكه 🍉',ico:'🍉',desc:'اقطع الفاكهة اللي شايلة الكلمة الصحيحة!',cls:'g-ninja',stage:'dojo',hero:'🗡️'}
+];
+const PLAYERS=[
+ {name:'CR7',num:7,jersey:'linear-gradient(180deg,#dc2626,#7f1d1d)',shorts:'#111827',hair:'#111827'},
+ {name:'MESSI',num:10,jersey:'repeating-linear-gradient(90deg,#38bdf8 0 12px,#ffffff 12px 24px)',shorts:'#111827',hair:'#3f2a1d'},
+ {name:'MBAPPE',num:9,jersey:'linear-gradient(180deg,#1d4ed8,#172554)',shorts:'#ffffff',hair:'#111827'},
+ {name:'DEMBELE',num:10,jersey:'linear-gradient(180deg,#7c2d12,#431407)',shorts:'#111827',hair:'#111827'},
+ {name:'SALAH',num:11,jersey:'linear-gradient(180deg,#ef4444,#991b1b)',shorts:'#dc2626',hair:'#111827'}];
+let starI=0,starTimer=null;
+const $=id=>document.getElementById(id);
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const clean=w=>w.toLowerCase().replace(/[^a-z]/g,'');
+const store={get(k,d){try{return JSON.parse(localStorage[APP.prefix+'_'+k]||JSON.stringify(d))}catch(e){return d}},set(k,v){try{localStorage[APP.prefix+'_'+k]=JSON.stringify(v)}catch(e){}}};
+let game,pool,queue,current,options,score,hearts,round,built,locked,towerH=0,learned=[],raceWords=[],spellQueue=[],spellI=0,inSpellStage=false;
+const MODES={listen:'🔊 بالسمع',arabic:'📖 بالمعنى العربي',spelling:'🔤 بترتيب الحروف'};
+let mode=store.get('mode','arabic');if(!MODES[mode])mode='arabic';
+let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,planeBusy=false;
+/* Dog rescue: stones = words in the level, well height = stones x stone height,
+   waterLevel only ever increases (never drops, not even after a correct answer) */
+let totalRounds=10,dogTotal=0,dogStoneH=26,dogWellH=0,waterLevel=0,waterRate=0,waterLast=0,dogClimb=0;
+
+
+function carTopHTML(){return '<div class="carBody"></div><div class="windshield"></div><div class="roof"></div><div class="rearGlass"></div><span class="light l"></span><span class="light r"></span><span class="tail l"></span><span class="tail r"></span><span class="wheel fl"></span><span class="wheel fr"></span><span class="wheel bl"></span><span class="wheel br"></span>'}
+function icon3d(g){
+ const spark='<span class="spark" style="left:12px;top:8px">✨</span><span class="spark" style="right:12px;top:20px;animation-delay:.5s">⭐</span>';
+ if(g.id==='subway')return `<span class="ico3d subway"><span class="track"></span><span class="big">🏃</span>${spark}<span class="shadow"></span></span>`;
+ if(g.id==='shoot')return `<span class="ico3d shoot"><span class="orbit"></span><span class="big">🔫</span><span class="spark" style="right:14px;top:6px">🎯</span><span class="shadow"></span></span>`;
+ if(g.id==='race')return `<span class="ico3d race"><span class="roadMini"></span><span class="carTop">${carTopHTML()}</span>${spark}</span>`;
+ if(g.id==='tower')return `<span class="ico3d rescue"><span class="wellMini"><span class="waterMini"></span></span><span class="big">🐶</span><span class="spark" style="left:10px;top:4px">🪨</span><span class="spark" style="right:10px;top:4px;animation-delay:.4s">💦</span></span>`;
+ if(g.id==='plane')return `<span class="ico3d plane"><span class="orbit"></span><span class="big">✈️</span><span class="spark" style="left:8px;bottom:16px">☁️</span><span class="spark" style="right:8px;bottom:26px;animation-delay:.4s">☁️</span><span class="shadow"></span></span>`;
+ if(g.id==='football')return `<span class="ico3d football"><span class="orbit"></span><span class="miniPlayer" id="miniPlayer" style="--jersey:${PLAYERS[starI].jersey}">${playerHTML(PLAYERS[starI],true)}</span><span class="big">⚽</span><span class="spark" style="left:8px;top:4px">🥅</span><span class="starCycle" id="starCycle">${PLAYERS[starI].name} ${PLAYERS[starI].num}</span><span class="shadow"></span></span>`;
+ if(g.id==='rocket')return `<span class="ico3d plane"><span class="orbit"></span><span class="big">🚀</span><span class="spark" style="left:8px;bottom:16px">🪐</span><span class="spark" style="right:8px;bottom:26px;animation-delay:.4s">⭐</span><span class="shadow"></span></span>`;
+ if(g.id==='basket')return `<span class="ico3d football"><span class="orbit"></span><span class="big">🏀</span><span class="spark" style="left:8px;top:4px">🏀</span><span class="shadow"></span></span>`;
+ if(g.id==='ninja')return `<span class="ico3d fish"><span class="orbit"></span><span class="big">🍉</span><span class="spark" style="left:10px;top:6px">🗡️</span><span class="spark" style="right:10px;top:14px;animation-delay:.4s">🍓</span><span class="shadow"></span></span>`;
+ return `<span class="ico3d fish"><span class="orbit"></span><span class="big">🐠</span><span class="spark" style="left:10px;top:6px">🫧</span><span class="spark" style="right:10px;top:14px;animation-delay:.4s">🫧</span><span class="shadow"></span></span>`;
+}
+function playerHTML(pl,mini){
+ return `<span class="pHead"></span><span class="pHair" style="--hair:${pl.hair}"></span>`
+ +(mini?'':'<span class="pArm l"></span><span class="pArm r"></span>')
+ +`<span class="pJersey" style="--jersey:${pl.jersey}"><span class="pName">${pl.name}</span><span class="pNum">${pl.num}</span></span>`
+ +`<span class="pShorts" style="--shorts:${pl.shorts}"></span>`
+ +(mini?'':'<span class="pLeg l"></span><span class="pLeg r"></span>');
+}
+function unitsOf(s){const seen=[];s.vocab.forEach(v=>{if(!seen.includes(v.unit))seen.push(v.unit)});return seen}
+function levelIndex(){const s=selected();if(!s)return 0;const i=unitsOf(s).indexOf($('unitSel').value);return i<0?0:i}
+function levelPlayer(){return PLAYERS[levelIndex()%PLAYERS.length]}
+function levelWords(){const s=selected();if(!s)return[];const u=$('unitSel').value;const w=s.vocab.filter(v=>v.unit===u);return w.length?w:s.vocab}
+function refreshUnits(){
+ const s=selected(),sel=$('unitSel');if(!s){sel.innerHTML='';return}
+ const units=unitsOf(s),saved=store.get('unit_'+s.code,units[0]);
+ sel.innerHTML=units.map((u,i)=>`<option value="${u.replace(/"/g,'&quot;')}">⭐ مستوى ${i+1}: ${u}</option>`).join('');
+ sel.value=units.includes(saved)?saved:units[0];
+}
+function init(){
+ const grades=[...new Set(VOCAB.map(x=>x.grade))];
+ $('grade').innerHTML=grades.map(g=>`<option value="${g}">الصف ${g}</option>`).join('');
+ $('grade').value=store.get('grade',APP.defGrade);
+ if(!grades.includes(+$('grade').value))$('grade').value=APP.defGrade;
+ $('sem').value=store.get('sem','1');
+ $('grade').onchange=$('sem').onchange=()=>{refreshUnits();updateCount()};
+ $('unitSel').onchange=updateCount;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+ $('listenBtn').onclick=()=>current&&speak(current.w);
+ setMode(mode);
+ $('games').innerHTML=GAMES.map(g=>`<button class="card ${g.cls}" data-game="${g.id}">${icon3d(g)}<b>${g.name}</b><span>${g.desc}</span></button>`).join('');
+ document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(GAMES.find(g=>g.id===b.dataset.game)));
+ $('back').onclick=showHome;$('homeBtn').onclick=showHome;$('again').onclick=()=>start(game);
+ $('openCards').onclick=openCards;$('cardsBack').onclick=showHome;
+ $('flash').onclick=()=>$('flash').classList.toggle('flipped');
+ $('cardNext').onclick=()=>moveCard(1);$('cardPrev').onclick=()=>moveCard(-1);
+ $('cardSpeak').onclick=()=>deck[cardI]&&speak(deck[cardI].w);
+ $('cardShuffle').onclick=()=>{deck=shuffle(deck);cardI=0;drawCard()};
+ $('cardKnow').onclick=()=>markCard(true);$('cardAgain').onclick=()=>markCard(false);
+ $('spellSpeak').onclick=()=>current&&speak(current.w);
+ refreshUnits();updateCount();
+ if(starTimer)clearInterval(starTimer);
+ starTimer=setInterval(()=>{starI=(starI+1)%PLAYERS.length;const mp=$('miniPlayer'),sc=$('starCycle');
+   if(mp){mp.style.setProperty('--jersey',PLAYERS[starI].jersey);mp.innerHTML=playerHTML(PLAYERS[starI],true)}
+   if(sc)sc.textContent=PLAYERS[starI].name+' '+PLAYERS[starI].num;},1800);
+}
+function setMode(m){mode=MODES[m]?m:'arabic';store.set('mode',mode);
+ document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}
+function selected(){return VOCAB.find(x=>x.grade==$('grade').value&&x.sem==$('sem').value)}
+function knownSet(){const s=selected();return new Set(s?store.get('known_'+s.code,[]):[])}
+function updateCount(){
+ store.set('grade',$('grade').value);store.set('sem',$('sem').value);
+ const s=selected();
+ if(s)store.set('unit_'+s.code,$('unitSel').value);
+ const lw=s?levelWords():[],pl=levelPlayer();
+ $('count').textContent=s?`${s.sem==0?'🌱 فصل التأسيس':s.code} • ${s.vocab.length} كلمة • حفظت ${knownSet().size}`:'لا توجد كلمات لهذا الاختيار بعد';
+ $('levelBanner').textContent=s?`⭐ Level ${levelIndex()+1}: ${$('unitSel').value} • ${lw.length} words • ⚽ ${pl.name} ${pl.num}`:'';
+ document.querySelectorAll('[data-game]').forEach(b=>b.disabled=!s);
+ $('openCards').disabled=!s;
+}
+function clearPass(){if(passTimer){clearTimeout(passTimer);passTimer=null}if(waterTimer){clearInterval(waterTimer);waterTimer=null}}
+function showHome(){clearPass();$('play').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('home').classList.remove('hidden');updateCount()}
+
+/* ---------- Vocabulary cards ---------- */
+function openCards(){
+ const s=selected();if(!s)return;
+ deck=levelWords().slice();cardI=0;
+ $('home').classList.add('hidden');$('cards').classList.remove('hidden');
+ drawCard();
+}
+function drawCard(){
+ const v=deck[cardI];if(!v)return;
+ $('flash').classList.remove('flipped');
+ $('cardIcon').textContent=v.icon||'🃏';
+ $('cardWord').textContent=v.w;$('cardWord2').textContent=v.w;
+ $('cardAr').textContent=v.ar;
+ $('cardUnit').textContent=v.unitAr||v.unit||'';
+ $('cardPos').textContent=(cardI+1)+' / '+deck.length;
+ $('cardKnown').textContent='✅ '+knownSet().size+' محفوظة';
+ $('cardBar').style.width=((cardI+1)/deck.length*100)+'%';
+}
+function moveCard(d){cardI=(cardI+d+deck.length)%deck.length;drawCard()}
+function markCard(know){
+ const v=deck[cardI],s=selected(),set=knownSet();
+ if(know)set.add(v.w);else set.delete(v.w);
+ store.set('known_'+s.code,[...set]);
+ if(cardI<deck.length-1)cardI++;
+ drawCard();
+}
+
+/* ---------- Games ---------- */
+function start(g){
+ const s=selected();if(!s)return;
+ clearPass();planeBusy=false;game=g;pool=levelWords().filter(v=>clean(v.w).length>=1);
+ if(g.id==='tower'){queue=shuffle(pool)}else{queue=[];while(queue.length<10)queue.push(...shuffle(pool));queue=queue.slice(0,10)}
+ totalRounds=queue.length;score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
+ if(g.id==='tower'){dogTotal=queue.length;dogStoneH=dogTotal<=10?26:dogTotal<=14?21:dogTotal<=18?18:dogTotal<=23?15:13;
+  dogWellH=dogTotal*dogStoneH;waterLevel=dogStoneH*0.3;waterRate=dogStoneH/8000;dogClimb=dogStoneH}
+ $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');$('stage').classList.remove('hidden');$('choices').classList.remove('hidden');
+ $('gameName').textContent=g.ico+' '+g.name+' • ⭐ '+$('unitSel').value+' • '+MODES[mode]+(mode==='spelling'?'':' • المرحلة 1: اللعبة');
+ if(mode==='spelling'){inSpellStage=true;spellQueue=queue.slice();spellI=0;$('choices').classList.add('hidden');
+   $('msg').textContent='🔤 رتّب حروف كل كلمة';spellNext();return}
+ next();
+}
+function next(){
+ if((round>=totalRounds||hearts<=0)&&!inSpellStage&&raceWords.length)return startSpellingStage();
+ if(round>=totalRounds||hearts<=0)return finish();
+ locked=false;planeBusy=false;built='';current=queue[round];
+ let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
+ if(wrong.length<2){const s=selected();wrong=wrong.concat(shuffle(s.vocab.filter(v=>v.w!==current.w&&!wrong.includes(v))).slice(0,2-wrong.length))}
+ options=shuffle([current,...wrong]);
+ if(mode==='listen'){$('promptLabel').textContent='اسمع الكلمة واخترها 👂';$('meaning').textContent='🎧 ؟؟؟';$('listenBtn').classList.remove('hidden')}
+ else{$('promptLabel').textContent='ما الكلمة الإنجليزية التي تعني؟';$('meaning').textContent=current.ar;$('listenBtn').classList.add('hidden')}
+ $('unit').textContent=current.unitAr||current.unit||'';
+ $('score').textContent='⭐ '+score;
+ $('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(Math.max(0,maxHearts-hearts));
+ $('round').textContent=(round+1)+' / '+totalRounds;
+ $('bar').style.width=(round/totalRounds*100)+'%';
+ $('msg').textContent='';
+ $('spell').classList.add('hidden');
+ drawStage();
+ $('choices').innerHTML=options.map((o,i)=>`<button class="choice" data-i="${i}">${o.w}</button>`).join('');
+ document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>choose(+b.dataset.i,b));
+ if(mode==='listen')setTimeout(()=>{if(current&&!locked)speak(current.w)},350);
+}
+function bgWordsHTML(){
+ const words=shuffle(pool).slice(0,26);
+ return '<div class="bgwords">'+words.map((v,i)=>{
+   const left=(i*37)%92, dur=(2.2+(i%5)*.55).toFixed(2), delay=(-(i*.37)%3).toFixed(2), size=12+(i%4)*3;
+   return `<span class="bgword" style="left:${left}%;animation-duration:${dur}s;animation-delay:${delay}s;font-size:${size}px">${v.w}</span>`}).join('')+'</div>';
+}
+function gun(){
+ const g=document.createElement('div');g.className='gunWrap';g.id='hero';
+ g.innerHTML='<div class="gunPivot" id="gunPivot"><div class="rearSlide"></div>'
+  +'<div class="muzzleRear"></div><div class="rearSight l"></div><div class="rearSight r"></div><div class="rearDot"></div>'
+  +'<div class="gripRear"></div><div class="hand l"></div><div class="hand r"></div>'
+  +'<div class="flash" id="gunFlash">💥</div></div>';
+ $('stage').appendChild(g);
+}
+function drawStage(){
+ const st=$('stage');st.className='stage '+game.stage;st.innerHTML='';st.style.height='';
+ const lanePos=[8,42,76];
+ const mk=(cls,i,html,style)=>{const d=document.createElement('button');d.className=cls;d.innerHTML=html;Object.assign(d.style,style||{});d.onclick=()=>choose(i,document.querySelectorAll('.choice')[i]);st.appendChild(d);return d};
+ if(game.id==='subway'){
+   st.classList.add('subway');
+   st.innerHTML=bgWordsHTML()+'<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
+   options.forEach((o,i)=>{const t=mk('target approaching',i,`<span class="face">🚧</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'16px'});t.style.animationDuration=passMs+'ms'});
+   deadline();runner(lanePos[1]);if(mode!=='spelling')armPassTimer();
+ }else if(game.id==='race'){
+   st.classList.add('race');
+   st.innerHTML=bgWordsHTML()+'<div class="lanes"><div class="lane"></div><div class="lane"></div><div class="lane"></div></div>';
+   options.forEach((o,i)=>{const t=mk('target approaching',i,`<span class="face">🏁</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'16px'});t.style.animationDuration=passMs+'ms'});
+   deadline();carHero(lanePos[1]);if(mode!=='spelling')armPassTimer();
+ }else if(game.id==='shoot'){
+   options.forEach((o,i)=>mk('target',i,`<span class="face">🎯</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'14px'}));
+   gun();
+ }else if(game.id==='plane'){
+   planeBusy=false;
+   st.innerHTML=[0,1,2,3].map(k=>`<span class="cloud" style="top:${18+k*62}px;right:-70px;animation-duration:${7+k*2.2}s;animation-delay:${-k*2.4}s">☁️</span>`).join('');
+   const faces=['🎈','🪂','🎈'];
+   options.forEach((o,i)=>{const b=mk('balloon',i,`<span class="face">${faces[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%'});b.style.animationDelay=(i*.35)+'s'});
+   const pl=document.createElement('div');pl.className='planeHero';pl.id='hero';pl.textContent='✈️';
+   pl.style.left='42%';pl.style.bottom='150px';st.appendChild(pl);
+   const ww=document.createElement('div');ww.className='wheelWrap';
+   ww.innerHTML='<div class="steerWheel" id="steerWheel"><span class="gripMark"></span><span class="hub"></span></div><span class="wheelHint">🕹️ لفّ المقود يمين وشمال واصدم الكلمة الصح</span>';
+   st.appendChild(ww);armSteering();
+ }else if(game.id==='tower'){
+   /* Well height = total stones (= words) x stone height; stage grows with the well.
+      Ghost outlines show every stone still to earn; solid stones = words done. */
+   st.style.height=Math.max(340,dogWellH+dogClimb+128)+'px';
+   let slots='';for(let i=0;i<dogTotal;i++)slots+='<div class="stone'+(i<towerH?'':' ghost')+'"></div>';
+   st.innerHTML='<div class="rescueHearts" id="rescueHearts">'+'❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts))+'</div>'
+     +'<div class="waterTimer"><i id="waterBar"></i></div>'
+     +'<div class="stoneCount" id="stoneCount">🪨 '+towerH+' / '+dogTotal+' حجر — الماء بيطلع ومش بينزل!</div>'
+     +'<div class="well" id="well" style="height:'+dogWellH+'px;--stoneH:'+dogStoneH+'px"><div class="water" id="water" style="height:'+Math.max(0,waterLevel)+'px"></div>'
+     +'<div class="stoneStack" id="stoneStack">'+slots+'</div>'
+     +'<div class="dogWrap" id="dogWrap" style="bottom:'+(towerH*dogStoneH+dogClimb+4)+'px"><span class="sos">أنقذني! 🆘</span><span class="dog">🐕</span></div></div>';
+   paintWater();armWaterTimer();
+ }else if(game.id==='football'){
+   st.innerHTML='<div class="crowd">🎉👏🎊👏🎉👏🎊👏🎉👏🎊👏🎉👏🎊</div>';
+   options.forEach((o,i)=>mk('goal',i,`<span class="word">${o.w}</span>`,{left:(i*33+1.5)+'%'}));
+   const kp=document.createElement('div');kp.className='keeper';kp.id='keeper';kp.textContent='🧤';st.appendChild(kp);
+   const pl=levelPlayer();
+   const pb=document.createElement('div');pb.className='playerBack';pb.id='playerBack';pb.style.setProperty('--jersey',pl.jersey);pb.innerHTML=playerHTML(pl);st.appendChild(pb);
+   const bl=document.createElement('div');bl.className='ballKick';bl.id='hero';bl.textContent='⚽';st.appendChild(bl);
+ }else if(game.id==='fish'){
+   st.innerHTML=Array.from({length:14},(_,k)=>{const sz=8+(k%4)*6;return `<span class="bubble" style="left:${(k*71)%94}%;width:${sz}px;height:${sz}px;animation-duration:${3+(k%5)}s;animation-delay:${-(k*.6)%4}s"></span>`}).join('');
+   const fishes=['🐠','🐟','🐡'],rows=[26,116,206];
+   options.forEach((o,i)=>{const f=mk('fishTarget',i,`<span class="face">${fishes[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:rows[i]+'px'});f.style.animationDuration=(1.5+i*.45)+'s'});
+   const nt=document.createElement('div');nt.className='netCatch';nt.id='hero';nt.textContent='🎣';st.appendChild(nt);
+ }else if(game.id==='rocket'){
+   const planets=['🪐','🌍','🌕'];
+   options.forEach((o,i)=>{const t=mk('planetTarget',i,`<span class="face">${planets[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'26px'});t.style.animationDuration=(1.6+i*.4)+'s'});
+   const rk=document.createElement('div');rk.className='rocketHero';rk.id='hero';rk.textContent='🚀';rk.style.left='42%';rk.style.bottom='18px';st.appendChild(rk);
+ }else if(game.id==='basket'){
+   options.forEach((o,i)=>mk('hoopTarget',i,`<span class="face">🏀</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'22px'}));
+   const bl=document.createElement('div');bl.className='ballHero';bl.id='hero';bl.textContent='🏀';st.appendChild(bl);
+ }else if(game.id==='ninja'){
+   const fruits=['🍉','🍓','🍍'],rows=[26,116,206];
+   options.forEach((o,i)=>{const f=mk('fruitTarget',i,`<span class="face">${fruits[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:rows[i]+'px'});f.style.animationDuration=(1.4+i*.4)+'s'});
+   const sw=document.createElement('div');sw.className='swordHero';sw.id='hero';sw.textContent='🗡️';st.appendChild(sw);
+ }
+}
+
+
+function paintWater(){
+ const w=$('water'),bar=$('waterBar');
+ if(w)w.style.height=Math.max(0,waterLevel)+'px';
+ if(bar)bar.style.width=Math.max(0,Math.min(100,waterLevel/dogWellH*100))+'%';
+}
+function addStone(){
+ if(towerH>=dogTotal)return;
+ towerH++;
+ const slot=document.querySelectorAll('#stoneStack .stone')[towerH-1];
+ if(slot){slot.classList.remove('ghost');slot.classList.add('justPlaced')}
+ const dw=$('dogWrap');if(dw)dw.style.bottom=(towerH*dogStoneH+dogClimb+4)+'px';
+ const sc=$('stoneCount');if(sc)sc.textContent='🪨 '+towerH+' / '+dogTotal+' حجر — الماء بيطلع ومش بينزل!';
+}
+function armWaterTimer(){
+ if(waterTimer)return; /* already running: water keeps rising across rounds, never reset */
+ waterLast=Date.now();
+ waterTimer=setInterval(()=>{
+   if(!$('water')){clearInterval(waterTimer);waterTimer=null;return}
+   const now=Date.now(),dt=now-waterLast;waterLast=now;
+   waterLevel+=waterRate*dt; /* only ever increases */
+   paintWater();
+   const dogFeet=towerH*dogStoneH+dogClimb+16;
+   if((!locked||mode==='spelling')&&waterLevel>=dogFeet)dogDrowned();
+ },90);
+}
+function dogDrowned(){
+ if(locked&&mode!=='spelling')return;
+ hearts--;score=Math.max(0,score-5);
+ const dw=$('dogWrap');if(dw)dw.classList.add('drowning');
+ const rh=$('rescueHearts');if(rh)rh.textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
+ $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
+ $('score').textContent='⭐ '+score;
+ if(hearts<=0){locked=true;clearPass();$('msg').textContent='💦 غرق الكلب! انتهت القلوب الأربعة';setTimeout(()=>mode==='spelling'?finish():next(),1300);return}
+ /* Water does NOT go down: the dog climbs the well wall to stay above it,
+    losing a heart; stones/words are unchanged and the same word repeats. */
+ dogClimb+=dogStoneH*1.35;
+ $('msg').textContent='💦 الماء وصل للكلب وخسرت قلب! الكلب تسلّق البئر والماء لسه بيطلع — نفس الكلمة تاني بسرعة!';
+ setTimeout(()=>{if(locked)return;const d=$('dogWrap');if(d){d.classList.remove('drowning');d.style.bottom=(towerH*dogStoneH+dogClimb+4)+'px'}
+   document.querySelectorAll('.choice').forEach(b=>{b.disabled=false;b.classList.remove('bad','good')})},900);
+}
+function deadline(){const d=document.createElement('div');d.className='deadline';d.innerHTML='<span>⚠️ '+(game.id==='race'?'اتحرك':'اقفز')+' قبل ما الكلمة تعدّيك!</span>';$('stage').appendChild(d)}
+function armPassTimer(){
+ clearPass();passMs=Math.max(4200,5400-round*130);
+ document.querySelectorAll('.target.approaching').forEach(t=>t.style.animationDuration=passMs+'ms');
+ passTimer=setTimeout(wordPassed,passMs);
+}
+function wordPassed(){
+ if(locked)return;
+ hearts--;score=Math.max(0,score-5);
+ $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
+ $('score').textContent='⭐ '+score;
+ const h=$('hero');if(h){h.classList.remove('crash');void h.offsetWidth;h.classList.add('crash')}
+ if(hearts<=0){$('msg').textContent='💥 الكلمة عدّتك! انتهت القلوب';locked=true;setTimeout(next,1000);return}
+ $('msg').textContent='⏰ الكلمة عدّتك! نفس الكلمة تاني — اقفز قبل ما تعدّي';
+ /* repetition for memorisation: same word descends again, choices re-enabled */
+ setTimeout(()=>{if(locked)return;document.querySelectorAll('.choice').forEach(b=>{b.disabled=false;b.classList.remove('bad','good')});drawStage()},850);
+}
+function carHero(left){const c=document.createElement('div');c.className='carTop';c.id='hero';c.innerHTML=carTopHTML();c.style.left=left+'%';c.style.bottom='14px';$('stage').appendChild(c)}
+function hero(left,bottom){
+ const h=document.createElement('div');h.className='hero';h.id='hero';h.textContent=game.hero;
+ h.style.left=left+'%';h.style.bottom=bottom+'px';$('stage').appendChild(h);
+}
+function runner(left){
+ const r=document.createElement('div');r.className='runner';r.id='hero';
+ r.innerHTML='<div class="runnerWrap"><div class="leg l1"><span class="shoe"></span></div><div class="leg l2"><span class="shoe"></span></div><div class="arm a1"></div><div class="arm a2"></div><div class="body"></div><div class="head"></div><div class="cap"></div></div>';
+ r.style.left=left+'%';r.style.bottom='18px';$('stage').appendChild(r);
+}
+
+function steerTo(i,angle){
+ const wheel=$('steerWheel'),pl=$('hero');
+ if(wheel)wheel.style.transform='rotate('+(angle!==undefined?angle:[-52,0,52][i])+'deg)';
+ if(pl)pl.style.left=[8,42,76][i]+'%';
+}
+function armSteering(){
+ const wheel=$('steerWheel');if(!wheel)return;
+ let startX=null,startAngle=0,curAngle=0;
+ const laneAngle=()=>{const pl=$('hero');const l=pl?parseFloat(pl.style.left)||42:42;return l<25?-52:l>59?52:0};
+ wheel.addEventListener('pointerdown',e=>{
+   if(locked||planeBusy)return;
+   startX=e.clientX;startAngle=laneAngle();curAngle=startAngle;
+   wheel.setPointerCapture&&wheel.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ wheel.addEventListener('pointermove',e=>{
+   if(startX===null||locked||planeBusy)return;
+   curAngle=Math.max(-62,Math.min(62,startAngle+(e.clientX-startX)*.55));
+   wheel.style.transition='none';wheel.style.transform='rotate('+curAngle+'deg)';
+   const pl=$('hero');if(pl){pl.style.transition='left .12s linear,bottom .55s';pl.style.left=(42+curAngle/62*34)+'%'}
+ });
+ const release=e=>{
+   if(startX===null)return;
+   const dx=e.clientX-startX;startX=null;
+   wheel.style.transition='';
+   if(locked||planeBusy)return;
+   let i;
+   if(Math.abs(dx)<9){const r=wheel.getBoundingClientRect();i=e.clientX<r.left+r.width/3?0:e.clientX>r.left+r.width*2/3?2:1}
+   else i=curAngle<-20?0:curAngle>20?2:1;
+   choose(i,document.querySelectorAll('.choice')[i]);
+ };
+ wheel.addEventListener('pointerup',release);
+ wheel.addEventListener('pointercancel',release);
+}
+function flyPlane(i,ok){
+ const pl=$('hero');if(!pl)return;
+ planeBusy=true;steerTo(i);
+ pl.style.transition='';pl.style.bottom='222px';
+ setTimeout(()=>{
+   const b=document.querySelectorAll('.balloon')[i];
+   const st=$('stage');const burst=document.createElement('div');burst.className='burst';
+   burst.textContent=ok?'💥⭐':'💥';burst.style.left=([8,42,76][i]+4)+'%';burst.style.top='26px';
+   st.appendChild(burst);setTimeout(()=>burst.remove(),850);
+   if(ok&&b)b.classList.add('popped');
+   if(!ok){pl.classList.add('crash');
+     setTimeout(()=>{pl.classList.remove('crash');pl.style.bottom='150px';steerTo(1);planeBusy=false},620)}
+ },560);
+}
+function kickBall(i,ok){
+ const bl=$('hero'),kp=$('keeper'),st=$('stage'),pb=$('playerBack');if(!bl)return;
+ if(pb){pb.classList.remove('kicking');void pb.offsetWidth;pb.classList.add('kicking')}
+ const dx=(i-1)*(st.clientWidth*.33);
+ const dive=ok?(i===1?0:1):i;
+ if(kp){kp.style.left=([17,50,83][dive])+'%';kp.style.transform='rotate('+[-24,0,24][dive]+'deg)'}
+ bl.style.transform='translate('+dx+'px,-196px) scale(.68) rotate(300deg)';
+ setTimeout(()=>{
+   if(ok){const g=document.querySelectorAll('.goal')[i];if(g)g.classList.add('netShake');
+     const gt=document.createElement('div');gt.className='goalText';gt.textContent='جووول! 🎉🎊';st.appendChild(gt)}
+   else{const gt=document.createElement('div');gt.className='goalText';gt.textContent='🧤 صدّها الحارس!';st.appendChild(gt);
+     setTimeout(()=>{gt.remove();bl.style.transform='';if(kp){kp.style.left='50%';kp.style.transform=''}},650)}
+ },620);
+}
+function catchFish(i,ok){
+ const nt=$('hero'),f=document.querySelectorAll('.fishTarget')[i],st=$('stage');
+ if(nt)nt.style.transform='translate('+((i-1)*(st.clientWidth*.33))+'px,-'+[196,110,26][i]+'px) rotate('+[-18,0,18][i]+'deg)';
+ setTimeout(()=>{
+   if(f)f.classList.add(ok?'caught':'escaped');
+   const burst=document.createElement('div');burst.className='burst';
+   burst.textContent=ok?'💦⭐':'💦';burst.style.left=([8,42,76][i]+4)+'%';burst.style.top=[26,116,206][i]+'px';
+   st.appendChild(burst);setTimeout(()=>burst.remove(),850);
+   if(!ok&&nt)setTimeout(()=>{nt.style.transform=''},600);
+ },480);
+}
+function flyRocket(i,ok){
+ const rk=$('hero');if(!rk)return;
+ rk.style.left=[8,42,76][i]+'%';rk.style.bottom='196px';
+ setTimeout(()=>{
+   const t=document.querySelectorAll('.planetTarget')[i],st=$('stage');
+   const burst=document.createElement('div');burst.className='burst';
+   burst.textContent=ok?'💥⭐':'💥';burst.style.left=([8,42,76][i]+4)+'%';burst.style.top='30px';
+   st.appendChild(burst);setTimeout(()=>burst.remove(),850);
+   if(ok&&t)t.classList.add('popped');
+   if(!ok)setTimeout(()=>{rk.style.bottom='18px';rk.style.left='42%'},620);
+ },600);
+}
+function throwBall(i,ok){
+ const bl=$('hero'),st=$('stage');if(!bl)return;
+ bl.style.transform='translate('+((i-1)*(st.clientWidth*.33))+'px,-198px) scale(.7) rotate(300deg)';
+ setTimeout(()=>{
+   const t=document.querySelectorAll('.hoopTarget')[i];
+   if(ok&&t)t.classList.add('netShake');
+   const gt=document.createElement('div');gt.className='goalText';gt.textContent=ok?'🏀 سلة! 🎉':'🏀 برّه السلة!';st.appendChild(gt);
+   if(!ok)setTimeout(()=>{gt.remove();bl.style.transform=''},650);
+ },620);
+}
+function slashFruit(i,ok){
+ const sw=$('hero'),f=document.querySelectorAll('.fruitTarget')[i],st=$('stage');
+ if(sw)sw.style.transform='translate('+((i-1)*(st.clientWidth*.33))+'px,-'+[196,110,26][i]+'px) rotate('+[-40,0,40][i]+'deg)';
+ setTimeout(()=>{
+   if(f)f.classList.add(ok?'caught':'escaped');
+   const burst=document.createElement('div');burst.className='burst';
+   burst.textContent=ok?'🍉⭐':'💨';burst.style.left=([8,42,76][i]+4)+'%';burst.style.top=[26,116,206][i]+'px';
+   st.appendChild(burst);setTimeout(()=>burst.remove(),850);
+   if(!ok&&sw)setTimeout(()=>{sw.style.transform=''},600);
+ },480);
+}
+function choose(i,btn){
+ if(locked||planeBusy||!btn||btn.disabled)return;
+ const ok=options[i].w===current.w;
+ const lanePos=[8,42,76],h=$('hero');
+ if(h&&(game.id==='subway'||game.id==='race'))h.style.left=lanePos[i]+'%';
+ if(h&&game.id==='subway'){h.classList.remove('jumping');void h.offsetWidth;h.classList.add('jumping')}
+ if(h&&game.id==='race'){h.classList.remove('steerL','steerR');if(i===0)h.classList.add('steerL');if(i===2)h.classList.add('steerR')}
+ if(game.id==='shoot'){const pv=$('gunPivot');if(pv)pv.style.transform='rotate('+[-32,0,32][i]+'deg)';
+   const fl=$('gunFlash');if(fl){fl.classList.remove('boom');void fl.offsetWidth;setTimeout(()=>fl.classList.add('boom'),180)}}
+ if(game.id==='plane')flyPlane(i,ok);
+ if(game.id==='football')kickBall(i,ok);
+ if(game.id==='fish')catchFish(i,ok);
+ if(game.id==='rocket')flyRocket(i,ok);
+ if(game.id==='basket')throwBall(i,ok);
+ if(game.id==='ninja')slashFruit(i,ok);
+ if(!ok){
+   btn.classList.add('bad');btn.disabled=true;if(game.id==='tower'){waterLevel+=dogStoneH*0.6;paintWater();$('msg').textContent='💦 غلط! الماء طلع لفوق!'}else hearts--;score=Math.max(0,score-5);
+   if(h&&(game.id==='subway'||game.id==='race')){h.classList.remove('crash');void h.offsetWidth;setTimeout(()=>h.classList.add('crash'),360)}
+   $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
+   $('score').textContent='⭐ '+score;
+   if(game.id!=='tower')$('msg').textContent=hearts<=0?'💥 انتهت القلوب':game.id==='plane'?'💥 اصطدمت بالكلمة الغلط! لفّ المقود تاني':game.id==='football'?'🧤 الحارس صدّها! شوط تاني':game.id==='fish'?'🐠 السمكة هربت! اصطاد تاني':game.id==='rocket'?'💥 الصاروخ خبط في كوكب غلط!':game.id==='basket'?'🏀 الكرة برّه! ارمِ تاني':game.id==='ninja'?'🍉 قطعت فاكهة غلط!':'💥 حاول مرة أخرى';
+   if(hearts<=0){clearPass();locked=true;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish'||game.id==='rocket'||game.id==='basket'||game.id==='ninja')?1350:900)}
+   return;
+ }
+ locked=true;if(game.id!=='tower')clearPass();document.querySelectorAll('.target.approaching').forEach(t=>t.classList.add('frozen'));btn.classList.add('good');score+=10;
+ if(game.id==='tower')addStone(); /* stone lifts the dog; water keeps rising, never drops */
+ /* football/fish/plane success effects run in kickBall/catchFish/flyPlane */
+ $('score').textContent='⭐ '+score;
+ $('msg').textContent='✅ أحسنت! '+current.w;
+ speak(current.w);
+ raceWords.push(current);round++;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish'||game.id==='rocket'||game.id==='basket'||game.id==='ninja')?1250:650);
+}
+function startSpellingStage(){
+ clearPass();
+ inSpellStage=true;spellQueue=raceWords.slice();spellI=0;
+ $('gameName').textContent=game.ico+' '+game.name+' • المرحلة 2: التهجئة ✍️';
+ $('stage').classList.add('hidden');$('choices').classList.add('hidden');
+ $('msg').textContent='🏁 خلصت اللعبة! دلوقتي المرحلة 2: رتّب حروف كل كلمة';
+ spellNext();
+}
+function spellNext(){
+ if(spellI>=spellQueue.length)return finish();
+ current=spellQueue[spellI];
+ $('promptLabel').textContent=mode==='spelling'?'رتّب حروف الكلمة التي تعني؟':'ما الكلمة الإنجليزية التي تعني؟';
+ $('listenBtn').classList.add('hidden');
+ $('meaning').textContent=current.ar;
+ if(mode==='spelling'){locked=true;
+   let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
+   options=shuffle([current,...wrong]);
+   $('stage').classList.remove('hidden');drawStage();$('stage').classList.add('mode-spell');
+   $('score').textContent='⭐ '+score;
+   $('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(Math.max(0,maxHearts-hearts));}
+ $('unit').textContent='كلمة '+(spellI+1)+' من '+spellQueue.length+' • '+(current.unitAr||current.unit||'');
+ $('round').textContent='✍️ '+(spellI+1)+' / '+spellQueue.length;
+ $('bar').style.width=(spellI/spellQueue.length*100)+'%';
+ spelling();
+}
+function spelling(){
+ $('spell').classList.remove('hidden');
+ const word=clean(current.w);built='';
+ let letters=shuffle(word.split(''));
+ if(letters.join('')===word&&word.length>2)letters=shuffle(letters);
+ $('slots').textContent='_ '.repeat(word.length);
+ $('letters').innerHTML=letters.map(l=>`<button class="letter" data-l="${l}">${l}</button>`).join('');
+ document.querySelectorAll('.letter').forEach(b=>b.onclick=()=>{
+   const need=word[built.length];
+   if(b.dataset.l!==need){b.style.background='#ef4444';setTimeout(()=>b.style.background='',350);score=Math.max(0,score-2);$('score').textContent='⭐ '+score;return}
+   b.disabled=true;built+=b.dataset.l;
+   $('slots').textContent=built.split('').join(' ')+' _'.repeat(word.length-built.length);
+   if(built===word){
+     score+=10;$('score').textContent='⭐ '+score;$('msg').textContent='🏅 تهجئة صحيحة: '+current.w;
+     learned.push(current.w);
+     if(game.id==='tower'&&mode==='spelling')addStone();
+     const s=selected(),set=knownSet();set.add(current.w);store.set('known_'+s.code,[...set]);
+     if(inSpellStage){spellI++;setTimeout(spellNext,1000)}else{round++;setTimeout(next,1000)}
+   }
+ });
+ $('spell').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function speak(w){
+ try{const u=new SpeechSynthesisUtterance(w);u.lang='en-GB';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+}
+function finish(){
+ clearPass();
+ $('play').classList.add('hidden');$('finish').classList.remove('hidden');
+ $('bar').style.width='100%';
+ $('finishTitle').textContent=hearts>0?'أكملت اللعبة!':'انتهت المحاولة';
+ $('finishText').textContent=`نتيجتك ${score} نقطة • ${learned.length} كلمات بتهجئة صحيحة`;
+ $('finishWords').textContent=learned.join(' • ');
+}
+init();
+</script>
+</body>
+</html>
