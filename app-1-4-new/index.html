@@ -26,8 +26,8 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .g-race{background:linear-gradient(145deg,#059669,#0ea5e9)}
 .g-tower{background:linear-gradient(145deg,#db2777,#f59e0b)}
 .g-plane{background:linear-gradient(145deg,#0284c7,#22d3ee)}
-.g-treasure{background:linear-gradient(145deg,#b45309,#eab308)}
-.g-zombie{background:linear-gradient(145deg,#365314,#65a30d)}
+.g-football{background:linear-gradient(145deg,#15803d,#84cc16)}
+.g-fish{background:linear-gradient(145deg,#0369a1,#06b6d4)}
 .hidden{display:none!important}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .pill{background:#ffffff22;border-radius:999px;padding:7px 13px;font-weight:800}
@@ -37,10 +37,8 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .prompt .ar{font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25}
 .prompt .hint{opacity:.85;margin-top:4px}
 .stage{direction:ltr;position:relative;height:340px;border-radius:26px;overflow:hidden;background:linear-gradient(#7dd3fc,#e0f2fe 55%,#86efac);box-shadow:inset 0 -30px 50px #0002,0 12px 30px #0007}
-.stage.dark{background:linear-gradient(#111827,#1e293b 60%,#14532d)}
 .stage.road{background:linear-gradient(#38bdf8 0 42%,#475569 42%)}
 .stage.sky{background:linear-gradient(#0284c7,#7dd3fc 60%,#e0f2fe)}
-.stage.cave{background:linear-gradient(#451a03,#78350f 65%,#292524)}
 .hero{position:absolute;font-size:64px;transition:all .45s ease;z-index:3;filter:drop-shadow(0 8px 6px #0005)}
 .lanes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr}
 .lane{border-inline-start:3px dashed #ffffff88;position:relative}
@@ -53,12 +51,7 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .target{position:absolute;top:18px;width:31%;text-align:center;transition:all .4s;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit}
 .target .face{font-size:54px;display:block}
 .target .word{background:#fff;color:#14204a;border-radius:999px;padding:5px 8px;font-weight:900;direction:ltr;display:inline-block}
-.door{position:absolute;bottom:24px;width:27%;height:190px;background:linear-gradient(#92400e,#451a03);border:6px solid #fbbf24;border-radius:90px 90px 8px 8px;text-align:center;padding-top:56px;font-size:44px;transition:.3s;cursor:pointer;color:#fff;font-family:inherit}
-.door .word{font-size:19px;background:#fff;color:#14204a;border-radius:999px;padding:4px 8px;font-weight:900;direction:ltr}
 .block{position:absolute;left:50%;transform:translateX(-50%);width:190px;height:34px;border-radius:8px;background:linear-gradient(90deg,#f59e0b,#fbbf24);border:2px solid #92400e;transition:.4s}
-.zombie{position:absolute;bottom:26px;font-size:70px;z-index:2;text-align:center;animation:zwalk 2.2s ease-in-out infinite alternate;cursor:pointer;background:none;border:0;font-family:inherit}
-@keyframes zwalk{from{transform:translateX(0) rotate(-3deg)}to{transform:translateX(-46px) rotate(3deg)}}
-.zombie .word{display:block;font-size:18px;background:#fff;color:#14204a;border-radius:999px;padding:4px 9px;font-weight:900;direction:ltr}
 .spell{margin-top:16px;background:#ffffff18;border-radius:22px;padding:16px;text-align:center}
 .slots{direction:ltr;font-size:34px;font-weight:900;letter-spacing:5px;min-height:48px}
 .letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr;margin-top:10px}
@@ -133,7 +126,6 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .gunPivot .flash{position:absolute;left:-25px;bottom:126px;font-size:46px;line-height:1;opacity:0;filter:drop-shadow(0 0 10px #f59e0b)}
 .gunPivot .flash.boom{animation:boom .45s ease}
 @keyframes boom{0%{opacity:0;transform:scale(.4)}35%{opacity:1;transform:scale(1.25) rotate(12deg)}100%{opacity:0;transform:scale(1.6) rotate(24deg)}}
-@media(max-width:560px){.stage{height:300px}.hero{font-size:52px}.choices{gap:8px}.choice{padding:15px 4px}.door{height:165px}.zombie{font-size:56px}}
 
 /* NEW 1-4: word gates descend toward the boy/car — jump/move before they pass */
 .target.approaching{animation:approach linear forwards;will-change:transform}
@@ -178,10 +170,6 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 @keyframes aimSway{from{transform:translateX(-58%) rotate(-13deg)}to{transform:translateX(-42%) rotate(13deg)}}
 .ico3d.plane .big{animation:planeFly 1.8s ease-in-out infinite alternate}
 @keyframes planeFly{from{transform:translate(-68%,8px) rotate(-8deg)}to{transform:translate(-32%,-8px) rotate(8deg)}}
-.ico3d.zombie .big{animation:zombieSway 1.5s ease-in-out infinite alternate}
-@keyframes zombieSway{from{transform:translateX(-56%) rotate(-6deg)}to{transform:translateX(-44%) rotate(6deg)}}
-.ico3d.treasure .big{animation:chestBounce 1.5s ease-in-out infinite alternate}
-@keyframes chestBounce{from{transform:translateX(-50%) translateY(4px) scale(.96)}to{transform:translateX(-50%) translateY(-6px) scale(1.05)}}
 .ico3d.rescue .wellMini{position:absolute;left:50%;bottom:4px;width:92px;height:48px;margin-left:-46px;border-radius:0 0 20px 20px;background:repeating-linear-gradient(0deg,#78716c 0 10px,#57534e 10px 12px);border:3px solid #44403c;overflow:hidden}
 .ico3d.rescue .waterMini{position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(180deg,#7dd3fc,#0284c7);animation:waterBob 1.2s ease-in-out infinite alternate}
 @keyframes waterBob{from{height:42%}to{height:66%}}
@@ -224,6 +212,64 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
 .rescueHearts{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;background:#0009;border-radius:999px;padding:6px 18px;font-size:27px;letter-spacing:3px;white-space:nowrap}
 .waterTimer{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:6;width:min(340px,76%);height:13px;border-radius:999px;background:#ffffff55;overflow:hidden}
 .waterTimer i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb);width:100%}
+
+/* ===== Plane: steering wheel (مقود) flies the plane into the correct word balloon ===== */
+.stage.sky{background:linear-gradient(#0369a1,#38bdf8 55%,#bae6fd)}
+.cloud{position:absolute;font-size:44px;opacity:.85;z-index:1;animation:cloudDrift linear infinite;pointer-events:none}
+@keyframes cloudDrift{from{transform:translateX(110px)}to{transform:translateX(-480px)}}
+.balloon{position:absolute;top:14px;width:31%;text-align:center;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit;animation:balloonBob 1.6s ease-in-out infinite alternate}
+.balloon .face{font-size:56px;display:block;filter:drop-shadow(0 8px 6px #0006)}
+.balloon .word{background:#fff;color:#14204a;border-radius:999px;padding:5px 8px;font-weight:900;direction:ltr;display:inline-block;font-size:19px;box-shadow:0 5px 10px #0005}
+@keyframes balloonBob{from{transform:translateY(0)}to{transform:translateY(12px)}}
+.balloon.popped{animation:popOut .45s ease forwards}
+@keyframes popOut{40%{transform:scale(1.35)}100%{transform:scale(0) rotate(30deg);opacity:0}}
+.planeHero{position:absolute;z-index:4;font-size:66px;line-height:1;transform:rotate(-45deg);transition:left .55s cubic-bezier(.34,1.2,.64,1),bottom .55s cubic-bezier(.34,1.2,.64,1);filter:drop-shadow(0 10px 8px #0007);pointer-events:none}
+.planeHero.crash{animation:crashShake .45s ease}
+.burst{position:absolute;z-index:6;font-size:40px;pointer-events:none;animation:burstPop .8s ease forwards}
+@keyframes burstPop{0%{transform:scale(.3);opacity:0}35%{transform:scale(1.4);opacity:1}100%{transform:scale(1.5) translateY(-20px);opacity:0}}
+.wheelWrap{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:5;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.steerWheel{position:relative;width:118px;height:118px;margin:auto;border-radius:50%;border:15px solid #1f2937;background:radial-gradient(circle,#475569 0 26%,transparent 27%);box-shadow:0 12px 20px #000a,inset 0 0 0 4px #9ca3af,inset 0 6px 10px #ffffff66;cursor:grab;transition:transform .45s cubic-bezier(.34,1.35,.64,1)}
+.steerWheel:active{cursor:grabbing}
+.steerWheel:before,.steerWheel:after{content:"";position:absolute;left:50%;top:50%;background:linear-gradient(90deg,#111827,#6b7280,#111827);border-radius:99px}
+.steerWheel:before{width:92px;height:14px;transform:translate(-50%,-50%)}
+.steerWheel:after{width:14px;height:58px;transform:translate(-50%,-8%)}
+.steerWheel .hub{position:absolute;left:50%;top:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 38% 32%,#fca5a5,#dc2626 60%,#7f1d1d);box-shadow:0 4px 8px #0009,inset 0 2px 3px #fff9;z-index:2}
+.steerWheel .gripMark{position:absolute;left:50%;top:-13px;width:14px;height:22px;margin-left:-7px;border-radius:6px;background:#f59e0b;box-shadow:0 2px 5px #0008;z-index:2}
+.wheelHint{margin-top:1px;background:#0009;color:#fff;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:900;display:inline-block;direction:rtl}
+
+/* ===== Football penalty: kick the ball into the goal with the correct word ===== */
+.stage.football{background:repeating-linear-gradient(90deg,#16a34a 0 64px,#15803d 64px 128px)}
+.stage.football:before{content:"";position:absolute;left:0;right:0;top:56%;border-top:4px solid #ffffffcc;z-index:1}
+.stage.football:after{content:"";position:absolute;left:50%;top:56%;width:130px;height:130px;margin-left:-65px;border:4px solid #ffffffcc;border-radius:50%;z-index:1}
+.goal{position:absolute;top:16px;width:30%;height:128px;z-index:2;cursor:pointer;font-family:inherit;background:repeating-linear-gradient(0deg,#ffffff55 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,#ffffff55 0 2px,transparent 2px 16px),linear-gradient(180deg,#0ea5e955,#14532d88);border:7px solid #fff;border-bottom:0;border-radius:10px 10px 0 0;box-shadow:0 10px 18px #0007,inset 0 -18px 24px #0006;padding:0}
+.goal .word{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff;color:#14204a;border-radius:999px;padding:4px 10px;font-weight:900;direction:ltr;font-size:19px;white-space:nowrap;box-shadow:0 5px 10px #0005}
+.goal.netShake{animation:netShake .5s ease}
+@keyframes netShake{25%{transform:skewX(3deg)}55%{transform:skewX(-3deg)}80%{transform:skewX(1.5deg)}}
+.keeper{position:absolute;top:86px;left:50%;margin-left:-30px;font-size:58px;z-index:3;transition:left .5s cubic-bezier(.34,1.3,.64,1),transform .5s;filter:drop-shadow(0 8px 6px #0008);pointer-events:none}
+.ballKick{position:absolute;left:50%;bottom:30px;margin-left:-27px;font-size:54px;line-height:1;z-index:4;transition:transform .62s cubic-bezier(.3,.7,.4,1);filter:drop-shadow(0 10px 8px #0008);pointer-events:none}
+.goalText{position:absolute;left:50%;top:158px;transform:translateX(-50%);z-index:6;font-size:44px;font-weight:900;color:#fef08a;text-shadow:0 3px 0 #b45309,0 8px 16px #000a;direction:rtl;white-space:nowrap;animation:goalPop .7s ease}
+@keyframes goalPop{0%{transform:translateX(-50%) scale(.3) rotate(-8deg);opacity:0}60%{transform:translateX(-50%) scale(1.25) rotate(3deg);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+
+/* ===== Golden fish: swimming fish carry the words, catch the correct one in the net ===== */
+.stage.sea{background:linear-gradient(#0ea5e9,#0369a1 55%,#082f49)}
+.stage.sea:before{content:"🪸 🐚 🪸 🐚 🪸";position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:34px;letter-spacing:26px;z-index:1}
+.bubble{position:absolute;bottom:-24px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#ffffffdd,#7dd3fc66 60%,transparent);z-index:1;animation:bubbleUp linear infinite;pointer-events:none}
+@keyframes bubbleUp{from{transform:translateY(0)}to{transform:translateY(-380px)}}
+.fishTarget{position:absolute;width:31%;text-align:center;z-index:2;cursor:pointer;background:none;border:0;font-family:inherit;animation:swimX ease-in-out infinite alternate}
+.fishTarget .face{font-size:62px;display:block;filter:drop-shadow(0 8px 6px #0007)}
+.fishTarget .word{background:#fef08a;color:#713f12;border-radius:999px;padding:4px 10px;font-weight:900;direction:ltr;display:inline-block;font-size:19px;box-shadow:0 5px 10px #0005}
+@keyframes swimX{from{transform:translateX(-16px) translateY(0) rotate(-3deg)}to{transform:translateX(16px) translateY(-10px) rotate(3deg)}}
+.fishTarget.caught{animation:caughtSpin .6s ease forwards}
+@keyframes caughtSpin{50%{transform:scale(1.25) rotate(14deg)}100%{transform:scale(0) rotate(70deg) translateY(60px);opacity:0}}
+.fishTarget.escaped{animation:escapeDart .55s ease forwards}
+@keyframes escapeDart{to{transform:translateX(130px) scale(.7);opacity:.25}}
+.netCatch{position:absolute;left:50%;bottom:16px;margin-left:-34px;font-size:68px;z-index:4;transition:transform .5s cubic-bezier(.34,1.3,.64,1);filter:drop-shadow(0 10px 8px #0008);pointer-events:none}
+.ico3d.football .big{animation:ballBounce 1.1s ease-in-out infinite alternate}
+@keyframes ballBounce{from{transform:translateX(-50%) translateY(10px) rotate(0)}to{transform:translateX(-50%) translateY(-12px) rotate(120deg)}}
+.ico3d.fish .big{animation:fishSwim 1.5s ease-in-out infinite alternate}
+@keyframes fishSwim{from{transform:translateX(-64%) translateY(4px) rotate(-5deg)}to{transform:translateX(-36%) translateY(-6px) rotate(5deg)}}
+@media(max-width:560px){.steerWheel{width:100px;height:100px;border-width:13px}.planeHero{font-size:54px}.balloon .face{font-size:46px}.goal{height:112px}.keeper{font-size:48px;top:76px}.fishTarget .face{font-size:50px}}
+
 </style>
 </head>
 <body>
@@ -297,16 +343,16 @@ const GAMES=[
  {id:'shoot',name:'Shooting',ico:'🎯',desc:'شوف ظهر المسدس وصوّب يمين وشمال',cls:'g-shoot',stage:'',hero:'🔫'},
  {id:'race',name:'سباق السيارات',ico:'🏎️',desc:'الكلمات فوقك… اتحرك قبل ما تعدّيك!',cls:'g-race',stage:'road',hero:'🏎️'},
  {id:'tower',name:'إنقاذ الكلب 🐶',ico:'🐶',desc:'كل كلمة صحيحة حجر يرفع الكلب قبل ما يغرق!',cls:'g-tower',stage:'rescue',hero:'🐶'},
- {id:'plane',name:'الطيارة',ico:'✈️',desc:'اعبر بوابة الكلمة الصحيحة',cls:'g-plane',stage:'sky',hero:'✈️'},
- {id:'treasure',name:'مطاردة الكنز',ico:'🗝️',desc:'الكلمة الصحيحة تفتح الباب',cls:'g-treasure',stage:'cave',hero:'🧭'},
- {id:'zombie',name:'الزومبي',ico:'🧟',desc:'أوقف الزومبي بالكلمة الصحيحة',cls:'g-zombie',stage:'dark',hero:'🛡️'}
+ {id:'plane',name:'الطيارة',ico:'✈️',desc:'لفّ مقود الطيارة واصدم الكلمة الصحيحة!',cls:'g-plane',stage:'sky',hero:'✈️'},
+ {id:'football',name:'ضربة جزاء الكلمات ⚽',ico:'⚽',desc:'شوط الكرة في مرمى الكلمة الصحيحة!',cls:'g-football',stage:'football',hero:'⚽'},
+ {id:'fish',name:'صيد السمك الذهبي 🐠',ico:'🐠',desc:'اصطاد السمكة اللي شايلة الكلمة الصحيحة!',cls:'g-fish',stage:'sea',hero:'🎣'}
 ];
 const $=id=>document.getElementById(id);
 const shuffle=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 const clean=w=>w.toLowerCase().replace(/[^a-z]/g,'');
 const store={get(k,d){try{return JSON.parse(localStorage[APP.prefix+'_'+k]||JSON.stringify(d))}catch(e){return d}},set(k,v){localStorage[APP.prefix+'_'+k]=JSON.stringify(v)}};
 let game,pool,queue,current,options,score,hearts,round,built,locked,towerH=0,learned=[],raceWords=[],spellQueue=[],spellI=0,inSpellStage=false;
-let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,waterStart=0,waterMs=9000;
+let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,waterStart=0,waterMs=9000,planeBusy=false;
 
 
 function carTopHTML(){return '<div class="carBody"></div><div class="windshield"></div><div class="roof"></div><div class="rearGlass"></div><span class="light l"></span><span class="light r"></span><span class="tail l"></span><span class="tail r"></span><span class="wheel fl"></span><span class="wheel fr"></span><span class="wheel bl"></span><span class="wheel br"></span>'}
@@ -317,8 +363,8 @@ function icon3d(g){
  if(g.id==='race')return `<span class="ico3d race"><span class="roadMini"></span><span class="carTop">${carTopHTML()}</span>${spark}</span>`;
  if(g.id==='tower')return `<span class="ico3d rescue"><span class="wellMini"><span class="waterMini"></span></span><span class="big">🐶</span><span class="spark" style="left:10px;top:4px">🪨</span><span class="spark" style="right:10px;top:4px;animation-delay:.4s">💦</span></span>`;
  if(g.id==='plane')return `<span class="ico3d plane"><span class="orbit"></span><span class="big">✈️</span><span class="spark" style="left:8px;bottom:16px">☁️</span><span class="spark" style="right:8px;bottom:26px;animation-delay:.4s">☁️</span><span class="shadow"></span></span>`;
- if(g.id==='treasure')return `<span class="ico3d treasure"><span class="orbit"></span><span class="big">🧰</span>${spark}<span class="shadow"></span></span>`;
- return `<span class="ico3d zombie"><span class="big">🧟</span><span class="spark" style="left:10px;top:6px">🌙</span><span class="spark" style="right:10px;top:12px;animation-delay:.4s">🦇</span><span class="shadow"></span></span>`;
+ if(g.id==='football')return `<span class="ico3d football"><span class="orbit"></span><span class="big">⚽</span><span class="spark" style="left:10px;top:4px">🥅</span><span class="spark" style="right:10px;top:10px;animation-delay:.4s">⭐</span><span class="shadow"></span></span>`;
+ return `<span class="ico3d fish"><span class="orbit"></span><span class="big">🐠</span><span class="spark" style="left:10px;top:6px">🫧</span><span class="spark" style="right:10px;top:14px;animation-delay:.4s">🫧</span><span class="shadow"></span></span>`;
 }
 function init(){
  const grades=[...new Set(VOCAB.map(x=>x.grade))];
@@ -437,8 +483,15 @@ function drawStage(){
    options.forEach((o,i)=>mk('target',i,`<span class="face">🎯</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:'14px'}));
    gun();
  }else if(game.id==='plane'){
-   options.forEach((o,i)=>mk('target',i,`<span class="face">⭕</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:(24+i*62)+'px'}));
-   hero(6,42);
+   planeBusy=false;
+   st.innerHTML=[0,1,2,3].map(k=>`<span class="cloud" style="top:${18+k*62}px;right:-70px;animation-duration:${7+k*2.2}s;animation-delay:${-k*2.4}s">☁️</span>`).join('');
+   const faces=['🎈','🪂','🎈'];
+   options.forEach((o,i)=>{const b=mk('balloon',i,`<span class="face">${faces[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%'});b.style.animationDelay=(i*.35)+'s'});
+   const pl=document.createElement('div');pl.className='planeHero';pl.id='hero';pl.textContent='✈️';
+   pl.style.left='42%';pl.style.bottom='150px';st.appendChild(pl);
+   const ww=document.createElement('div');ww.className='wheelWrap';
+   ww.innerHTML='<div class="steerWheel" id="steerWheel"><span class="gripMark"></span><span class="hub"></span></div><span class="wheelHint">🕹️ لفّ المقود يمين وشمال واصدم الكلمة الصح</span>';
+   st.appendChild(ww);armSteering();
  }else if(game.id==='tower'){
    const stones=towerH+2; /* dog starts standing on stones above the water */
    st.innerHTML='<div class="rescueHearts" id="rescueHearts">'+'❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts))+'</div>'
@@ -447,11 +500,15 @@ function drawStage(){
      +'<div class="stoneStack" id="stoneStack">'+'<div class="stone"></div>'.repeat(stones)+'</div>'
      +'<div class="dogWrap" id="dogWrap" style="bottom:'+(stones*26+8)+'px"><span class="sos">أنقذني! 🆘</span><span class="dog">🐕</span></div></div>';
    armWaterTimer();
- }else if(game.id==='treasure'){
-   options.forEach((o,i)=>mk('door',i,`🔒<br><span class="word">${o.w}</span>`,{left:(i*33+3)+'%'}));
- }else if(game.id==='zombie'){
-   options.forEach((o,i)=>mk('zombie',i,`🧟<span class="word">${o.w}</span>`,{right:(8+i*4)+'%',bottom:(18+i*76)+'px'}));
-   hero(4,26);
+ }else if(game.id==='football'){
+   options.forEach((o,i)=>mk('goal',i,`<span class="word">${o.w}</span>`,{left:(i*33+1.5)+'%'}));
+   const kp=document.createElement('div');kp.className='keeper';kp.id='keeper';kp.textContent='🧤';st.appendChild(kp);
+   const bl=document.createElement('div');bl.className='ballKick';bl.id='hero';bl.textContent='⚽';st.appendChild(bl);
+ }else if(game.id==='fish'){
+   st.innerHTML=Array.from({length:14},(_,k)=>{const sz=8+(k%4)*6;return `<span class="bubble" style="left:${(k*71)%94}%;width:${sz}px;height:${sz}px;animation-duration:${3+(k%5)}s;animation-delay:${-(k*.6)%4}s"></span>`}).join('');
+   const fishes=['🐠','🐟','🐡'],rows=[26,116,206];
+   options.forEach((o,i)=>{const f=mk('fishTarget',i,`<span class="face">${fishes[i]}</span><span class="word">${o.w}</span>`,{left:(i*33+1)+'%',top:rows[i]+'px'});f.style.animationDuration=(1.5+i*.45)+'s'});
+   const nt=document.createElement('div');nt.className='netCatch';nt.id='hero';nt.textContent='🎣';st.appendChild(nt);
  }
 }
 
@@ -507,8 +564,80 @@ function runner(left){
  r.innerHTML='<div class="runnerWrap"><div class="leg l1"><span class="shoe"></span></div><div class="leg l2"><span class="shoe"></span></div><div class="arm a1"></div><div class="arm a2"></div><div class="body"></div><div class="head"></div><div class="cap"></div></div>';
  r.style.left=left+'%';r.style.bottom='18px';$('stage').appendChild(r);
 }
+
+function steerTo(i,angle){
+ const wheel=$('steerWheel'),pl=$('hero');
+ if(wheel)wheel.style.transform='rotate('+(angle!==undefined?angle:[-52,0,52][i])+'deg)';
+ if(pl)pl.style.left=[8,42,76][i]+'%';
+}
+function armSteering(){
+ const wheel=$('steerWheel');if(!wheel)return;
+ let startX=null,startAngle=0,curAngle=0;
+ const laneAngle=()=>{const pl=$('hero');const l=pl?parseFloat(pl.style.left)||42:42;return l<25?-52:l>59?52:0};
+ wheel.addEventListener('pointerdown',e=>{
+   if(locked||planeBusy)return;
+   startX=e.clientX;startAngle=laneAngle();curAngle=startAngle;
+   wheel.setPointerCapture&&wheel.setPointerCapture(e.pointerId);e.preventDefault();
+ });
+ wheel.addEventListener('pointermove',e=>{
+   if(startX===null||locked||planeBusy)return;
+   curAngle=Math.max(-62,Math.min(62,startAngle+(e.clientX-startX)*.55));
+   wheel.style.transition='none';wheel.style.transform='rotate('+curAngle+'deg)';
+   const pl=$('hero');if(pl){pl.style.transition='left .12s linear,bottom .55s';pl.style.left=(42+curAngle/62*34)+'%'}
+ });
+ const release=e=>{
+   if(startX===null)return;
+   const dx=e.clientX-startX;startX=null;
+   wheel.style.transition='';
+   if(locked||planeBusy)return;
+   let i;
+   if(Math.abs(dx)<9){const r=wheel.getBoundingClientRect();i=e.clientX<r.left+r.width/3?0:e.clientX>r.left+r.width*2/3?2:1}
+   else i=curAngle<-20?0:curAngle>20?2:1;
+   choose(i,document.querySelectorAll('.choice')[i]);
+ };
+ wheel.addEventListener('pointerup',release);
+ wheel.addEventListener('pointercancel',release);
+}
+function flyPlane(i,ok){
+ const pl=$('hero');if(!pl)return;
+ planeBusy=true;steerTo(i);
+ pl.style.transition='';pl.style.bottom='222px';
+ setTimeout(()=>{
+   const b=document.querySelectorAll('.balloon')[i];
+   const st=$('stage');const burst=document.createElement('div');burst.className='burst';
+   burst.textContent=ok?'💥⭐':'💥';burst.style.left=([8,42,76][i]+4)+'%';burst.style.top='26px';
+   st.appendChild(burst);setTimeout(()=>burst.remove(),850);
+   if(ok&&b)b.classList.add('popped');
+   if(!ok){pl.classList.add('crash');
+     setTimeout(()=>{pl.classList.remove('crash');pl.style.bottom='150px';steerTo(1);planeBusy=false},620)}
+ },560);
+}
+function kickBall(i,ok){
+ const bl=$('hero'),kp=$('keeper'),st=$('stage');if(!bl)return;
+ const dx=(i-1)*(st.clientWidth*.33);
+ const dive=ok?(i===1?0:1):i;
+ if(kp){kp.style.left=([17,50,83][dive])+'%';kp.style.transform='rotate('+[-24,0,24][dive]+'deg)'}
+ bl.style.transform='translate('+dx+'px,-196px) scale(.68) rotate(300deg)';
+ setTimeout(()=>{
+   if(ok){const g=document.querySelectorAll('.goal')[i];if(g)g.classList.add('netShake');
+     const gt=document.createElement('div');gt.className='goalText';gt.textContent='جووول! 🎉🎊';st.appendChild(gt)}
+   else{const gt=document.createElement('div');gt.className='goalText';gt.textContent='🧤 صدّها الحارس!';st.appendChild(gt);
+     setTimeout(()=>{gt.remove();bl.style.transform='';if(kp){kp.style.left='50%';kp.style.transform=''}},650)}
+ },620);
+}
+function catchFish(i,ok){
+ const nt=$('hero'),f=document.querySelectorAll('.fishTarget')[i],st=$('stage');
+ if(nt)nt.style.transform='translate('+((i-1)*(st.clientWidth*.33))+'px,-'+[196,110,26][i]+'px) rotate('+[-18,0,18][i]+'deg)';
+ setTimeout(()=>{
+   if(f)f.classList.add(ok?'caught':'escaped');
+   const burst=document.createElement('div');burst.className='burst';
+   burst.textContent=ok?'💦⭐':'💦';burst.style.left=([8,42,76][i]+4)+'%';burst.style.top=[26,116,206][i]+'px';
+   st.appendChild(burst);setTimeout(()=>burst.remove(),850);
+   if(!ok&&nt)setTimeout(()=>{nt.style.transform=''},600);
+ },480);
+}
 function choose(i,btn){
- if(locked||!btn||btn.disabled)return;
+ if(locked||planeBusy||!btn||btn.disabled)return;
  const ok=options[i].w===current.w;
  const lanePos=[8,42,76],h=$('hero');
  if(h&&(game.id==='subway'||game.id==='race'))h.style.left=lanePos[i]+'%';
@@ -516,23 +645,25 @@ function choose(i,btn){
  if(h&&game.id==='race'){h.classList.remove('steerL','steerR');if(i===0)h.classList.add('steerL');if(i===2)h.classList.add('steerR')}
  if(game.id==='shoot'){const pv=$('gunPivot');if(pv)pv.style.transform='rotate('+[-32,0,32][i]+'deg)';
    const fl=$('gunFlash');if(fl){fl.classList.remove('boom');void fl.offsetWidth;setTimeout(()=>fl.classList.add('boom'),180)}}
- if(h&&game.id==='plane')h.style.bottom=(150-i*62)+'px';
+ if(game.id==='plane')flyPlane(i,ok);
+ if(game.id==='football')kickBall(i,ok);
+ if(game.id==='fish')catchFish(i,ok);
  if(!ok){
    btn.classList.add('bad');btn.disabled=true;if(game.id==='tower'){waterStart-=1600;$('msg').textContent='💦 غلط! الماء بيطلع أسرع!'}else hearts--;score=Math.max(0,score-5);
    if(h&&(game.id==='subway'||game.id==='race')){h.classList.remove('crash');void h.offsetWidth;setTimeout(()=>h.classList.add('crash'),360)}
    $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(maxHearts-Math.max(0,hearts));
    $('score').textContent='⭐ '+score;
-   if(game.id!=='tower')$('msg').textContent=hearts>0?'💥 حاول مرة أخرى':'💥 انتهت القلوب';
-   if(hearts<=0){clearPass();locked=true;setTimeout(next,900)}
+   if(game.id!=='tower')$('msg').textContent=hearts<=0?'💥 انتهت القلوب':game.id==='plane'?'💥 اصطدمت بالكلمة الغلط! لفّ المقود تاني':game.id==='football'?'🧤 الحارس صدّها! شوط تاني':game.id==='fish'?'🐠 السمكة هربت! اصطاد تاني':'💥 حاول مرة أخرى';
+   if(hearts<=0){clearPass();locked=true;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish')?1350:900)}
    return;
  }
  locked=true;clearPass();document.querySelectorAll('.target.approaching').forEach(t=>t.classList.add('frozen'));btn.classList.add('good');score+=10;
  if(game.id==='tower'){if(waterTimer){clearInterval(waterTimer);waterTimer=null}towerH++;const ss=$('stoneStack');if(ss){const stn=document.createElement('div');stn.className='stone';ss.appendChild(stn)}const dw=$('dogWrap');if(dw)dw.style.bottom=((towerH+2)*26+8)+'px';const w=$('water');if(w)w.style.height='26px'}
- if(game.id==='treasure'){const d=document.querySelectorAll('.door')[i];if(d)d.innerHTML='💎<br><span class="word">'+current.w+'</span>'}
+ /* football/fish/plane success effects run in kickBall/catchFish/flyPlane */
  $('score').textContent='⭐ '+score;
  $('msg').textContent='✅ أحسنت! '+current.w;
  speak(current.w);
- raceWords.push(current);round++;setTimeout(next,650);
+ raceWords.push(current);round++;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish')?1250:650);
 }
 function startSpellingStage(){
  inSpellStage=true;spellQueue=raceWords.slice();spellI=0;
