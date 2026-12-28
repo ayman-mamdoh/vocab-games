@@ -360,16 +360,16 @@ select{box-shadow:0 8px 18px #0007;border:3px solid #fde047;max-width:92vw}
     <select id="sem" aria-label="الترم"><option value="0">🌱 فصل التأسيس</option><option value="1">الترم الأول</option><option value="2">الترم الثاني</option></select>
     <select id="unitSel" aria-label="المستوى باسم الوحدة"></select>
   </div>
-  <div class="modeBar" id="modeBar" role="group" aria-label="طريقة اللعب">
-    <button class="modeBtn" data-mode="listen">🔊 بالسمع</button>
-    <button class="modeBtn" data-mode="arabic">📖 بالمعنى العربي</button>
-    <button class="modeBtn" data-mode="spelling">🔤 بترتيب الحروف</button>
+  <div class="modeBar" id="modeBar" aria-label="مراحل اللعبة بالترتيب">
+    <span class="modeBtn active">1️⃣ 🔊 بالسمع</span><span aria-hidden="true">⬅️</span>
+    <span class="modeBtn active">2️⃣ 📖 بالمعنى العربي</span><span aria-hidden="true">⬅️</span>
+    <span class="modeBtn active">3️⃣ 🔤 بترتيب الحروف</span>
   </div>
   <div id="count" class="note"></div>
   <div class="levelBanner" id="levelBanner"></div>
   <button class="cardsBtn" id="openCards">🃏 بطاقات الكلمات — Vocabulary Cards</button>
   <div class="grid" id="games"></div>
-  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • اختر: بالسمع 🔊 أو بالمعنى العربي 📖 أو بترتيب الحروف 🔤</p>
+  <p class="note">كل مستوى باسم الوحدة 📚 • كلمات الوحدة تتكرر لحد الحفظ 🔁 • نفس مجموعة الكلمات بالترتيب: الأول بالسمع 🔊 ثم بالمعنى العربي 📖 ثم بترتيب الحروف 🔤</p>
  </section>
 
  <section id="cards" class="hidden">
@@ -449,7 +449,7 @@ const clean=w=>w.toLowerCase().replace(/[^a-z]/g,'');
 const store={get(k,d){try{return JSON.parse(localStorage[APP.prefix+'_'+k]||JSON.stringify(d))}catch(e){return d}},set(k,v){try{localStorage[APP.prefix+'_'+k]=JSON.stringify(v)}catch(e){}}};
 let game,pool,queue,current,options,score,hearts,round,built,locked,towerH=0,learned=[],raceWords=[],spellQueue=[],spellI=0,inSpellStage=false;
 const MODES={listen:'🔊 بالسمع',arabic:'📖 بالمعنى العربي',spelling:'🔤 بترتيب الحروف'};
-let mode=store.get('mode','arabic');if(!MODES[mode])mode='arabic';
+const PHASES=['listen','arabic','spelling'];let mode='listen',phase=0,phaseWords=[],phaseMsg='';
 let deck=[],cardI=0,passTimer=null,passMs=5200,maxHearts=3,waterTimer=null,planeBusy=false;
 /* Dog rescue: stones = words in the level, well height = stones x stone height,
    waterLevel only ever increases (never drops, not even after a correct answer) */
@@ -495,9 +495,7 @@ function init(){
  $('sem').value=store.get('sem','1');
  $('grade').onchange=$('sem').onchange=()=>{refreshUnits();updateCount()};
  $('unitSel').onchange=updateCount;
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
  $('listenBtn').onclick=()=>current&&speak(current.w);
- setMode(mode);
  $('games').innerHTML=GAMES.map(g=>`<button class="card ${g.cls}" data-game="${g.id}">${icon3d(g)}<b>${g.name}</b><span>${g.desc}</span></button>`).join('');
  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>start(GAMES.find(g=>g.id===b.dataset.game)));
  $('back').onclick=showHome;$('homeBtn').onclick=showHome;$('again').onclick=()=>start(game);
@@ -514,8 +512,6 @@ function init(){
    if(mp){mp.style.setProperty('--jersey',PLAYERS[starI].jersey);mp.innerHTML=playerHTML(PLAYERS[starI],true)}
    if(sc)sc.textContent=PLAYERS[starI].name+' '+PLAYERS[starI].num;},1800);
 }
-function setMode(m){mode=MODES[m]?m:'arabic';store.set('mode',mode);
- document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}
 function selected(){return VOCAB.find(x=>x.grade==$('grade').value&&x.sem==$('sem').value)}
 function knownSet(){const s=selected();return new Set(s?store.get('known_'+s.code,[]):[])}
 function updateCount(){
@@ -564,17 +560,32 @@ function start(g){
  clearPass();planeBusy=false;game=g;pool=levelWords().filter(v=>clean(v.w).length>=1);
  if(g.id==='tower'){queue=shuffle(pool)}else{queue=[];while(queue.length<10)queue.push(...shuffle(pool));queue=queue.slice(0,10)}
  totalRounds=queue.length;score=0;maxHearts=(g.id==='tower'?4:3);hearts=maxHearts;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
- if(g.id==='tower'){dogTotal=queue.length;dogStoneH=dogTotal<=10?26:dogTotal<=14?21:dogTotal<=18?18:dogTotal<=23?15:13;
+ phase=0;phaseWords=queue.slice();phaseMsg='';
+ $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');
+ startPhase();
+}
+function startPhase(){
+ clearPass();planeBusy=false;mode=PHASES[phase];round=0;raceWords=[];locked=false;
+ hearts=maxHearts;towerH=0;inSpellStage=(mode==='spelling');
+ /* Same word set every phase, reshuffled for repetition; tower keeps all unit words */
+ queue=shuffle(phaseWords.slice());totalRounds=queue.length;
+ if(game.id==='tower'){dogTotal=queue.length;dogStoneH=dogTotal<=10?26:dogTotal<=14?21:dogTotal<=18?18:dogTotal<=23?15:13;
   dogWellH=dogTotal*dogStoneH;waterLevel=dogStoneH*0.3;waterRate=dogStoneH/8000;dogClimb=dogStoneH}
- $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');$('stage').classList.remove('hidden');$('choices').classList.remove('hidden');
- $('gameName').textContent=g.ico+' '+g.name+' • ⭐ '+$('unitSel').value+' • '+MODES[mode]+(mode==='spelling'?'':' • المرحلة 1: اللعبة');
- if(mode==='spelling'){inSpellStage=true;spellQueue=queue.slice();spellI=0;$('choices').classList.add('hidden');
-   $('msg').textContent='🔤 رتّب حروف كل كلمة';spellNext();return}
+ $('stage').classList.remove('hidden');$('choices').classList.toggle('hidden',mode==='spelling');
+ $('spell').classList.add('hidden');
+ $('gameName').textContent=game.ico+' '+game.name+' • ⭐ '+$('unitSel').value+' • المرحلة '+(phase+1)+' من 3: '+MODES[mode];
+ $('hearts').textContent='❤️'.repeat(hearts);
+ $('score').textContent='⭐ '+score;
+ phaseMsg=phase===0?'1️⃣ المرحلة الأولى: اسمع الكلمة واخترها 🔊':phase===1?'2️⃣ أحسنت! المرحلة الثانية: نفس الكلمات بالمعنى العربي 📖':'3️⃣ المرحلة الثالثة: نفس الكلمات بترتيب الحروف 🔤';
+ if(mode==='spelling'){spellQueue=queue.slice();spellI=0;$('msg').textContent=phaseMsg;spellNext();return}
  next();
 }
+function advancePhase(){
+ if(phase>=2)return finish();
+ phase++;startPhase();
+}
 function next(){
- if((round>=totalRounds||hearts<=0)&&!inSpellStage&&raceWords.length)return startSpellingStage();
- if(round>=totalRounds||hearts<=0)return finish();
+ if(round>=totalRounds||hearts<=0)return advancePhase();
  locked=false;planeBusy=false;built='';current=queue[round];
  let wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
  if(wrong.length<2){const s=selected();wrong=wrong.concat(shuffle(s.vocab.filter(v=>v.w!==current.w&&!wrong.includes(v))).slice(0,2-wrong.length))}
@@ -586,7 +597,7 @@ function next(){
  $('hearts').textContent='❤️'.repeat(hearts)+'🖤'.repeat(Math.max(0,maxHearts-hearts));
  $('round').textContent=(round+1)+' / '+totalRounds;
  $('bar').style.width=(round/totalRounds*100)+'%';
- $('msg').textContent='';
+ $('msg').textContent=phaseMsg;phaseMsg='';
  $('spell').classList.add('hidden');
  drawStage();
  $('choices').innerHTML=options.map((o,i)=>`<button class="choice" data-i="${i}">${o.w}</button>`).join('');
@@ -878,18 +889,11 @@ function choose(i,btn){
  speak(current.w);
  raceWords.push(current);round++;setTimeout(next,(game.id==='plane'||game.id==='football'||game.id==='fish'||game.id==='rocket'||game.id==='basket'||game.id==='ninja')?1250:650);
 }
-function startSpellingStage(){
- clearPass();
- inSpellStage=true;spellQueue=raceWords.slice();spellI=0;
- $('gameName').textContent=game.ico+' '+game.name+' • المرحلة 2: التهجئة ✍️';
- $('stage').classList.add('hidden');$('choices').classList.add('hidden');
- $('msg').textContent='🏁 خلصت اللعبة! دلوقتي المرحلة 2: رتّب حروف كل كلمة';
- spellNext();
-}
+function startSpellingStage(){phase=2;startPhase()}
 function spellNext(){
  if(spellI>=spellQueue.length)return finish();
  current=spellQueue[spellI];
- $('promptLabel').textContent=mode==='spelling'?'رتّب حروف الكلمة التي تعني؟':'ما الكلمة الإنجليزية التي تعني؟';
+ $('promptLabel').textContent='المرحلة 3 من 3 🔤 رتّب حروف الكلمة التي تعني؟';
  $('listenBtn').classList.add('hidden');
  $('meaning').textContent=current.ar;
  if(mode==='spelling'){locked=true;
