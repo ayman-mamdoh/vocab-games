@@ -124,7 +124,7 @@ select{font-size:18px;padding:10px 14px;border-radius:14px;border:0;background:#
   <div id="count" class="note"></div>
   <button class="cardsBtn" id="openCards">🃏 بطاقات الكلمات — Vocabulary Cards</button>
   <div class="grid" id="games"></div>
-  <p class="note">كل لعبة 10 كلمات • في Subway: السباق أولًا ثم التهجئة مرحلة تانية بعد السباق</p>
+  <p class="note">كل لعبة 10 كلمات • المرحلة 1: اللعبة أولًا، ثم المرحلة 2: التهجئة بعد اللعبة</p>
  </section>
 
  <section id="cards" class="hidden">
@@ -258,11 +258,11 @@ function start(g){
  game=g;pool=s.vocab.filter(v=>clean(v.w).length>=1);
  queue=shuffle(pool).slice(0,10);score=0;hearts=3;round=0;towerH=0;learned=[];raceWords=[];spellQueue=[];spellI=0;inSpellStage=false;
  $('home').classList.add('hidden');$('finish').classList.add('hidden');$('cards').classList.add('hidden');$('play').classList.remove('hidden');$('stage').classList.remove('hidden');$('choices').classList.remove('hidden');
- $('gameName').textContent=g.ico+' '+g.name+(g.id==='subway'?' • المرحلة 1: السباق':'');
+ $('gameName').textContent=g.ico+' '+g.name+' • المرحلة 1: اللعبة';
  next();
 }
 function next(){
- if((round>=10||hearts<=0)&&game.id==='subway'&&!inSpellStage&&raceWords.length)return startSpellingStage();
+ if((round>=10||hearts<=0)&&!inSpellStage&&raceWords.length)return startSpellingStage();
  if(round>=10||hearts<=0)return finish();
  locked=false;built='';current=queue[round];
  const wrong=shuffle(pool.filter(v=>v.w!==current.w)).slice(0,2);
@@ -332,7 +332,7 @@ function choose(i,btn){
    $('hearts').textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(3-Math.max(0,hearts));
    $('score').textContent='⭐ '+score;
    $('msg').textContent=hearts>0?'💥 حاول مرة أخرى':'💥 انتهت القلوب';
-   if(hearts<=0)setTimeout(finish,900);
+   if(hearts<=0)setTimeout(next,900);
    return;
  }
  locked=true;btn.classList.add('good');score+=10;
@@ -341,14 +341,13 @@ function choose(i,btn){
  $('score').textContent='⭐ '+score;
  $('msg').textContent='✅ أحسنت! '+current.w;
  speak(current.w);
- if(game.id==='subway'){raceWords.push(current);round++;setTimeout(next,650);return}
- setTimeout(spelling,650);
+ raceWords.push(current);round++;setTimeout(next,650);
 }
 function startSpellingStage(){
  inSpellStage=true;spellQueue=raceWords.slice();spellI=0;
  $('gameName').textContent=game.ico+' '+game.name+' • المرحلة 2: التهجئة ✍️';
  $('stage').classList.add('hidden');$('choices').classList.add('hidden');
- $('msg').textContent='🏁 خلص السباق! دلوقتي المرحلة 2: رتّب حروف كل كلمة';
+ $('msg').textContent='🏁 خلصت اللعبة! دلوقتي المرحلة 2: رتّب حروف كل كلمة';
  spellNext();
 }
 function spellNext(){
